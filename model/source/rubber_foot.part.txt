@@ -1,0 +1,10 @@
+partdown 3
+part "止滑橡膠腳墊" {
+  material "Rubber" (density: 1150 kg/m3)
+  color "#8b8378"
+  bought
+  designation "自黏橡膠腳墊 直徑 18 x 3 mm"
+  sketch pad_plan on xy { outline = circle(d: 18 mm) }
+  pad = extrude(pad_plan, 3 mm, down: true)
+  frame top = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

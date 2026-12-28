@@ -1,0 +1,22 @@
+partdown 3
+part "濾棉" {
+  // rough: 展示用濾棉，只示意濾煙位置，擋不住一氧化碳
+  material "Filter felt" (density: 120 kg/m3)
+  color "#8e9a95"
+  bought
+  designation "含活性碳濾棉 裁成 90 x 30 x 6 mm 梯形（展示用，不能防一氧化碳）"
+  use shade = part("shade_frame.part")
+  let h0 = shade.half
+  // 摺紙多面體的截面：z 高度、g 往外加的厚度。六個大面與六個斜面交錯
+  let waist = 84 mm
+  let half_side = formula(da, db, is: (db - da * cos(30 deg)) / sin(30 deg))
+  let section = formula(da, db, is: polygon([[da * cos(-90 deg) + half_side(da, db) * sin(-90 deg), da * sin(-90 deg) - half_side(da, db) * cos(-90 deg)], [da * cos(-90 deg) - half_side(da, db) * sin(-90 deg), da * sin(-90 deg) + half_side(da, db) * cos(-90 deg)], [da * cos(-30 deg) + half_side(da, db) * sin(-30 deg), da * sin(-30 deg) - half_side(da, db) * cos(-30 deg)], [da * cos(-30 deg) - half_side(da, db) * sin(-30 deg), da * sin(-30 deg) + half_side(da, db) * cos(-30 deg)], [da * cos(30 deg) + half_side(da, db) * sin(30 deg), da * sin(30 deg) - half_side(da, db) * cos(30 deg)], [da * cos(30 deg) - half_side(da, db) * sin(30 deg), da * sin(30 deg) + half_side(da, db) * cos(30 deg)], [da * cos(90 deg) + half_side(da, db) * sin(90 deg), da * sin(90 deg) - half_side(da, db) * cos(90 deg)], [da * cos(90 deg) - half_side(da, db) * sin(90 deg), da * sin(90 deg) + half_side(da, db) * cos(90 deg)], [da * cos(150 deg) + half_side(da, db) * sin(150 deg), da * sin(150 deg) - half_side(da, db) * cos(150 deg)], [da * cos(150 deg) - half_side(da, db) * sin(150 deg), da * sin(150 deg) + half_side(da, db) * cos(150 deg)], [da * cos(210 deg) + half_side(da, db) * sin(210 deg), da * sin(210 deg) - half_side(da, db) * cos(210 deg)], [da * cos(210 deg) - half_side(da, db) * sin(210 deg), da * sin(210 deg) + half_side(da, db) * cos(210 deg)]]))
+  let da_low = formula(z, g, is: h0 + g - (waist - z) * 0.25)
+  let db_low = formula(z, g, is: (h0 + g) / cos(30 deg) - 1 mm - (waist - z) * 0.407)
+  let da_up = formula(z, g, is: h0 + g - (z - waist) * 0.1136)
+  let db_up = formula(z, g, is: (h0 + g) / cos(30 deg) - 1 mm - (z - waist) * 0.2)
+  frame face = place(origin: [0, -da_low(52 mm, 3.4 mm), 52 mm], z: [0, -1, -0.25], x: [1, 0, 0])
+  sketch plan on face { outline = move(polygon([[-44 mm, 66 mm], [44 mm, 66 mm], [31.5 mm, 38 mm], [-31.5 mm, 38 mm]], corner: 3 mm), by: [0, -52 mm]) }
+  pad = extrude(plan, 6 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

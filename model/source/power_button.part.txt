@@ -1,0 +1,21 @@
+partdown 3
+part "電燈開關按鈕" {
+  material "PETG"
+  color "#f6f1e6"
+  made by print(walls: 3, infill: 40)
+  or made by print(process: "SLA"), material "Tough resin" (density: 1180 kg/m3)
+  // why: 只開關燈光；感測、藍牙與警報永遠不受它影響
+  sketch flange_plan on xy(7.1 mm) { outline = circle(d: 27.6 mm) }
+  flange = extrude(flange_plan, 1.4 mm)
+  sketch cap_plan on xy(7.1 mm) { outline = circle(d: 25 mm) }
+  cap = extrude(cap_plan, 10.4 mm)
+  soft_rim = fillet(edges(cap.top, cap.sides), 1.5 mm)
+  // 摸得出來的電源符號
+  sketch mark_plan on cap.top {
+    arc_all = circle(d: 12 mm) - circle(d: 9 mm) - rect(5 mm, 8 mm, center: [0, 5 mm])
+    outline = arc_all + slot(from: [0, 1 mm], to: [0, 6 mm], width: 1.6 mm)
+  }
+  mark = cut(mark_plan, depth: 0.6 mm)
+  frame print_bed = place(flange.bottom, at: [0, 0])
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

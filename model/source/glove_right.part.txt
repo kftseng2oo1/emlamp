@@ -1,0 +1,21 @@
+partdown 3
+part "耐高溫手套（另一隻）" {
+  // rough: 反摺袖口後平放的手套外形
+  color "#d7a55a"
+  mass 90 g
+  bought
+  designation ""
+  sketch hand on xy {
+    cuff = rect(56 mm, 92 mm, center: [-48 mm, 0], corner: 8 mm)
+    palm = rect(70 mm, 88 mm, center: [5 mm, 0], corner: 16 mm)
+    f1 = slot(from: [20 mm, 32 mm], to: [56 mm, 34 mm], width: 21 mm)
+    f2 = slot(from: [20 mm, 11 mm], to: [65 mm, 12 mm], width: 21 mm)
+    f3 = slot(from: [20 mm, -11 mm], to: [62 mm, -12 mm], width: 21 mm)
+    f4 = slot(from: [20 mm, -32 mm], to: [48 mm, -34 mm], width: 19 mm)
+    thumb = slot(from: [-10 mm, 30 mm], to: [28 mm, 60 mm], width: 23 mm)
+    outline = round(cuff + palm + f1 + f2 + f3 + f4 + thumb, 0.6 mm)
+  }
+  glove = extrude(hand, 17 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame top = place(origin: [0, 0, 17.1 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

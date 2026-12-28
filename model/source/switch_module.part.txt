@@ -1,0 +1,19 @@
+partdown 3
+part "按鍵開關小板" {
+  // rough: 12 x 12 mm 輕觸開關焊在小洞洞板上的代表外形
+  color "#3f7a5a"
+  mass 4 g
+  bought
+  designation "輕觸開關 12 x 12 x 7 mm，焊在 40 x 20 mm 洞洞板"
+  sketch pcb_plan on xy { outline = rect(40 mm, 20 mm, corner: 2 mm) }
+  pcb = extrude(pcb_plan, 1.6 mm, down: true)
+  sketch body_plan on pcb.top { outline = rect(12 mm, 12 mm, corner: 0.8 mm) }
+  body = extrude(body_plan, 4 mm)
+  sketch key_plan on body.top { outline = circle(d: 6.5 mm) }
+  key = extrude(key_plan, 3 mm)
+  mount = hole(pcb.top, at: [[-17 mm, 0], [17 mm, 0]], d: 3.2 mm)
+  color body.top "#4a4a48"
+  color body.sides "#4a4a48"
+  color key.top "#8d8d88"
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

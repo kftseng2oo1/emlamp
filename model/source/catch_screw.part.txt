@@ -1,0 +1,14 @@
+partdown 3
+part "抽屜吸附用鋼螺絲" {
+  material "1018 steel"
+  color "#c9ccd0"
+  bought
+  // why: 代替抽屜側的磁鐵，少兩顆可能被吞下的磁鐵。不鏽鋼 304 吸不住
+  designation "M3 x 6 圓頭螺絲，鍍鋅碳鋼（磁鐵吸得住，不可用不鏽鋼）"
+  sketch head_plan on xy { outline = circle(d: 5.6 mm) }
+  head = extrude(head_plan, 1.65 mm)
+  sketch shank_plan on xy(0.1 mm) { outline = circle(d: 3 mm) }
+  shank = extrude(shank_plan, 6.1 mm, down: true)
+  socket = hole(head.top, at: [0, 0], d: 2 mm, depth: 1 mm)
+  frame under = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

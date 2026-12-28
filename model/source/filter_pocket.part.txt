@@ -1,0 +1,25 @@
+partdown 3
+part "濾棉袋" {
+  // 外層粗網布，四邊用魔鬼氈貼在面罩上，濾棉可以拿掉或更換（專利圖號 601）
+  material "Polyester mesh" (density: 400 kg/m3)
+  color "#8fa79b"
+  made by cut then sew
+  use shade = part("shade_frame.part")
+  let h0 = shade.half
+  // 摺紙多面體的截面：z 高度、g 往外加的厚度。六個大面與六個斜面交錯
+  let waist = 84 mm
+  let half_side = formula(da, db, is: (db - da * cos(30 deg)) / sin(30 deg))
+  let section = formula(da, db, is: polygon([[da * cos(-90 deg) + half_side(da, db) * sin(-90 deg), da * sin(-90 deg) - half_side(da, db) * cos(-90 deg)], [da * cos(-90 deg) - half_side(da, db) * sin(-90 deg), da * sin(-90 deg) + half_side(da, db) * cos(-90 deg)], [da * cos(-30 deg) + half_side(da, db) * sin(-30 deg), da * sin(-30 deg) - half_side(da, db) * cos(-30 deg)], [da * cos(-30 deg) - half_side(da, db) * sin(-30 deg), da * sin(-30 deg) + half_side(da, db) * cos(-30 deg)], [da * cos(30 deg) + half_side(da, db) * sin(30 deg), da * sin(30 deg) - half_side(da, db) * cos(30 deg)], [da * cos(30 deg) - half_side(da, db) * sin(30 deg), da * sin(30 deg) + half_side(da, db) * cos(30 deg)], [da * cos(90 deg) + half_side(da, db) * sin(90 deg), da * sin(90 deg) - half_side(da, db) * cos(90 deg)], [da * cos(90 deg) - half_side(da, db) * sin(90 deg), da * sin(90 deg) + half_side(da, db) * cos(90 deg)], [da * cos(150 deg) + half_side(da, db) * sin(150 deg), da * sin(150 deg) - half_side(da, db) * cos(150 deg)], [da * cos(150 deg) - half_side(da, db) * sin(150 deg), da * sin(150 deg) + half_side(da, db) * cos(150 deg)], [da * cos(210 deg) + half_side(da, db) * sin(210 deg), da * sin(210 deg) - half_side(da, db) * cos(210 deg)], [da * cos(210 deg) - half_side(da, db) * sin(210 deg), da * sin(210 deg) + half_side(da, db) * cos(210 deg)]]))
+  let da_low = formula(z, g, is: h0 + g - (waist - z) * 0.25)
+  let db_low = formula(z, g, is: (h0 + g) / cos(30 deg) - 1 mm - (waist - z) * 0.407)
+  let da_up = formula(z, g, is: h0 + g - (z - waist) * 0.1136)
+  let db_up = formula(z, g, is: (h0 + g) / cos(30 deg) - 1 mm - (z - waist) * 0.2)
+  frame face = place(origin: [0, -da_low(52 mm, 3.2 mm), 52 mm], z: [0, -1, -0.25], x: [1, 0, 0])
+  sketch plan on face { outline = move(polygon([[-52 mm, 75 mm], [52 mm, 75 mm], [35 mm, 30 mm], [-35 mm, 30 mm]], corner: 5 mm), by: [0, -52 mm]) }
+  pocket = extrude(plan, 9 mm, draft: 12 deg)
+  sketch room_plan on face { outline = move(polygon([[-45 mm, 67 mm], [45 mm, 67 mm], [32 mm, 37 mm], [-32 mm, 37 mm]], corner: 3 mm), by: [0, -52 mm]) }
+  sketch slot_plan on face { slots = repeat(slot(from: [0, -11 mm], to: [0, 11 mm], width: 3 mm), at: row(from: [-30 mm, 0], to: [30 mm, 0], count: 11)) }
+  slots = cut(slot_plan)
+  room = cut(room_plan, depth: 7.4 mm, from: -7.4 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

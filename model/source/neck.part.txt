@@ -1,0 +1,38 @@
+partdown 3
+part "燈頸托盤" {
+  material "PETG"
+  color "#6d7f76"
+  made by print(walls: 3, infill: 10)
+  or made by turn, material "Beech" (density: 720 kg/m3)
+  or made by print(process: "SLS"), material "PA12"
+  use shade = part("shade_frame.part")
+  let h0 = shade.half
+  // 摺紙多面體的截面：z 高度、g 往外加的厚度。六個大面與六個斜面交錯
+  let waist = 84 mm
+  let half_side = formula(da, db, is: (db - da * cos(30 deg)) / sin(30 deg))
+  let section = formula(da, db, is: polygon([[da * cos(-90 deg) + half_side(da, db) * sin(-90 deg), da * sin(-90 deg) - half_side(da, db) * cos(-90 deg)], [da * cos(-90 deg) - half_side(da, db) * sin(-90 deg), da * sin(-90 deg) + half_side(da, db) * cos(-90 deg)], [da * cos(-30 deg) + half_side(da, db) * sin(-30 deg), da * sin(-30 deg) - half_side(da, db) * cos(-30 deg)], [da * cos(-30 deg) - half_side(da, db) * sin(-30 deg), da * sin(-30 deg) + half_side(da, db) * cos(-30 deg)], [da * cos(30 deg) + half_side(da, db) * sin(30 deg), da * sin(30 deg) - half_side(da, db) * cos(30 deg)], [da * cos(30 deg) - half_side(da, db) * sin(30 deg), da * sin(30 deg) + half_side(da, db) * cos(30 deg)], [da * cos(90 deg) + half_side(da, db) * sin(90 deg), da * sin(90 deg) - half_side(da, db) * cos(90 deg)], [da * cos(90 deg) - half_side(da, db) * sin(90 deg), da * sin(90 deg) + half_side(da, db) * cos(90 deg)], [da * cos(150 deg) + half_side(da, db) * sin(150 deg), da * sin(150 deg) - half_side(da, db) * cos(150 deg)], [da * cos(150 deg) - half_side(da, db) * sin(150 deg), da * sin(150 deg) + half_side(da, db) * cos(150 deg)], [da * cos(210 deg) + half_side(da, db) * sin(210 deg), da * sin(210 deg) - half_side(da, db) * cos(210 deg)], [da * cos(210 deg) - half_side(da, db) * sin(210 deg), da * sin(210 deg) + half_side(da, db) * cos(210 deg)]]))
+  let da_low = formula(z, g, is: h0 + g - (waist - z) * 0.25)
+  let db_low = formula(z, g, is: (h0 + g) / cos(30 deg) - 1 mm - (waist - z) * 0.407)
+  let da_up = formula(z, g, is: h0 + g - (z - waist) * 0.1136)
+  let db_up = formula(z, g, is: (h0 + g) / cos(30 deg) - 1 mm - (z - waist) * 0.2)
+  // 沙漏曲線：細腰往上展開
+  sketch half_plan on xz {
+    outline = path([0, 0], line([62 mm, 0]), spline([[49 mm, 8 mm], [44 mm, 18 mm], [51 mm, 30 mm], [61 mm, 38 mm], [66 mm, 42 mm]]), line([66 mm, 46 mm]), line([0, 46 mm]))
+  }
+  body = revolve(half_plan, axis: y)
+  // 托盤跟著摺紙燈罩的輪廓。托盤面朝下列印即可
+  sketch tray_plan on xy(44 mm) { outline = section(da_low(0 mm, -1.5 mm), db_low(0 mm, -1.5 mm)) }
+  tray = extrude(tray_plan, 8 mm)
+  // 燈柱插孔，插入後上膠
+  stem_socket = hole(tray.top, at: [0, 0], d: 40.4 mm, depth: 36 mm)
+  wire_hole = hole(body.bottom, at: [0, 0], d: 12 mm)
+  screw_holes = hole(body.bottom, at: grid(center: [0, 0], count: [2, 2], step: [54 mm, 54 mm]), d: 2.6 mm, depth: 11 mm)
+  // 從下面鎖住燈罩的三個螺絲
+  shade_holes = hole(tray.top, at: ring(center: [0, 0], d: 148 mm, count: 3), d: 3.4 mm)
+  frame print_bed = place(tray.top, at: [0, 0])
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame shade_screws = spin(place(origin: [74 mm, 0, 44 mm], z: [0, 0, -1]), count: 3, about: z)
+  frame hood_seat = place(origin: [0, 0, 52 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame light_seat = place(origin: [0, 0, 52 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame stem_seat = place(origin: [0, 0, 16 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

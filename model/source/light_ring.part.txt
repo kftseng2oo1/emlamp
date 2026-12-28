@@ -1,0 +1,19 @@
+partdown 3
+part "燈條支架環" {
+  material "PETG"
+  color "#f6f1e6"
+  made by print(walls: 3, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+  // why: 燈條不繞在燈柱上，免得一直加熱裡面手電筒的鋰電池
+  param radius = 50 mm in 50..58 mm "半徑"
+  sketch wall_plan on xy { outline = circle(r: radius) - circle(r: radius - 2.4 mm) }
+  wall = extrude(wall_plan, 20 mm)
+  // 內側底緣上膠，黏在燈頸托盤上
+  sketch foot_plan on xy { outline = circle(r: radius - 1 mm) - circle(r: radius - 10 mm) }
+  foot_rim = extrude(foot_plan, 1.6 mm)
+  // 燈條電線從後方缺口進來
+  sketch notch_plan on xy(4 mm) { outline = rect(8 mm, 20 mm, center: [0, radius - 5 mm]) }
+  notch = cut(notch_plan, depth: 4 mm)
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1])
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,17 @@
+partdown 3
+part "抽屜警語貼紙" {
+  // why: 使用者選的夜光警語。面罩拿走以後，燈座上仍然看得到警語
+  material "Vinyl" (density: 1300 kg/m3)
+  color "#d3ecb0"
+  bought
+  designation "蓄光夜光貼紙 40 x 35 mm，黑字：展示品，火災時勿戴，立即離開；不防煙、不防一氧化碳"
+  // 貼在拉把左邊的斜面
+  frame face = place(origin: [-77.4 mm, -89.76 mm, 28 mm], z: [-cos(30 deg), -sin(30 deg), 0], x: [sin(30 deg), -cos(30 deg), 0])
+  sketch plan on face { outline = rect(40 mm, 35 mm, corner: 2 mm) }
+  strip = extrude(plan, 0.2 mm)
+  frame ink = place(origin: [-77.57 mm, -89.86 mm, 28 mm], z: [-cos(30 deg), -sin(30 deg), 0], x: [sin(30 deg), -cos(30 deg), 0])
+  sketch words_plan on ink { words = import("warn_drawer.svg", at: [0, 0], width: 36 mm) }
+  words = extrude(words_plan, 0.1 mm)
+  color words "#1c1c1c"
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

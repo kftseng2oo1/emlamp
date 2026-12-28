@@ -1,0 +1,11 @@
+partdown 3
+part "抽屜拉把" {
+  material "PETG"
+  color "#ef6a1f"
+  made by print(walls: 4, infill: 60)
+  or made by print(process: "SLS"), material "PA12"
+  // 四指伸得進去的橘色拉把，插入抽屜前板後上膠
+  bar = tube(along: [[-30 mm, -106 mm, 28 mm], [-30 mm, -137 mm, 28 mm], [30 mm, -137 mm, 28 mm], [30 mm, -106 mm, 28 mm]], d: 7 mm, bend: 9 mm)
+  frame print_bed = place(origin: [0, 0, 24.5 mm], z: [0, 0, -1])
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>避難檯燈</title><meta name="description" content="避難檯燈展示機的設計資料"><meta name="theme-color" content="#17332c">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/favicon-32.png" sizes="32x32"><link rel="icon" href="icons/icon-rounded.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="避難檯燈">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f3ea;color:#1d2f2a;font:20px/1.65 -apple-system,"PingFang TC","Noto Sans TC",sans-serif}
+header{background:#17332c;color:#fffaf0;padding:calc(28px + env(safe-area-inset-top)) 20px 28px}
+.w{max-width:760px;margin:0 auto}header .w{display:flex;gap:18px;align-items:center}header img{width:84px;height:84px;flex:none}
+h1{font-size:34px;line-height:1.2;margin:0}header p{margin:6px 0 0;color:#cfe0d8;font-size:18px}
+main{padding:24px 20px calc(48px + env(safe-area-inset-bottom))}h2{font-size:26px;margin:40px 0 12px}
+.warn{background:#fff;border:2px solid #c9480c;border-radius:12px;padding:14px 18px;margin:0}
+main img{display:block;width:100%;border-radius:12px;background:#fff}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:18px}@media(min-width:620px){ol{grid-template-columns:repeat(3,1fr)}}
+ol p{margin:8px 0 0}
+a.b{display:flex;align-items:center;min-height:60px;padding:12px 18px;margin:0 0 12px;background:#17332c;color:#fffaf0;border-radius:12px;text-decoration:none;font-weight:600}
+a.b:focus-visible{outline:4px solid #f26a21;outline-offset:2px}
+</style></head><body>
+<header><div class="w"><img src="icons/icon-rounded.svg" alt=""><div><h1>避難檯燈</h1><p>展示機設計資料</p></div></div></header>
+<main><div class="w">
+<p class="warn"><strong>這是展示品，不可用於逃生。</strong>布面罩不能過濾一氧化碳。發生火災時請立即離開並撥打 119。</p>
+<h2>外觀</h2><img src="images/views.png" alt="檯燈的斜面、底部、正面與上方四個角度">
+<h2>功能示範</h2><ol>
+<li><img src="images/step-lamp-on.png" alt="按下燈座上的開關"><p>平時按開關，當檯燈用</p></li>
+<li><img src="images/step-hood.png" alt="握住橘色提把取下布面罩"><p>① 取下布面罩（示範）</p></li>
+<li><img src="images/step-gloves.png" alt="拉開抽屜，裡面是手套"><p>② 拿手套，③ 再抽出手電筒</p></li></ol>
+<h2>設計資料</h2>
+<a class="b" href="https://github.com/kftseng2oo1/emlamp/blob/main/docs/status.md">確認事項</a>
+<a class="b" href="docs/circuit.pdf">電路設計與零件規格（PDF）</a>
+<a class="b" href="docs/verification-form.pdf">驗證記錄表（PDF，可列印）</a>
+<a class="b" href="model/emlamp.step" download>3D 模型（STEP）</a>
+<p>依美國專利 US 9,982,880 B2 發展。設計尚未打樣、實測或取得認證。</p>
+</div></main></body></html>

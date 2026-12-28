@@ -1,0 +1,24 @@
+partdown 3
+part "提燈手電筒" {
+  // rough: 代表外形；買到實品後，依它的直徑與長度調整燈柱插孔
+  // why: 只用未改裝的成品，不拆開、不改接鋰電池；平時的檯燈光改由燈條負責
+  color "#d9d5cb"
+  mass 190 g
+  bought
+  designation "充電式 LED 手電筒成品（不可拆改） 直徑 32/38 x 長 200 mm，尾端 5 V 磁吸充電、充飽自動停充、接點有防短路，離座自動亮；電池有保護電路並通過 IEC 62133，附商品檢驗標識"
+  sketch grip_plan on xy { outline = circle(d: 32 mm) }
+  grip = extrude(grip_plan, 76 mm)
+  sketch glow_plan on xy(75 mm) { outline = circle(d: 36 mm) }
+  glow = extrude(glow_plan, 72 mm)
+  sketch head_plan on xy(147 mm) { outline = circle(d: 38 mm) }
+  head = extrude(head_plan, 34 mm)
+  soft = fillet(edges(head.top, head.sides), 4 mm)
+  // 橘色提環，伸手就能往上抽
+  pull_loop = tube(along: [[-11 mm, 0, 178 mm], [-11 mm, 0, 197 mm], [11 mm, 0, 197 mm], [11 mm, 0, 178 mm]], d: 4.5 mm, bend: 8 mm)
+  color glow.sides "#fff3cf"
+  color head.sides "#ef6a1f"
+  color head.top "#ef6a1f"
+  color soft "#ef6a1f"
+  color pull_loop.sides "#ef6a1f"
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

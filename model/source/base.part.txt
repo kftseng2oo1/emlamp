@@ -1,0 +1,76 @@
+partdown 3
+part "燈座" {
+  material "PETG"
+  color "#6d7f76"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+  or made by injection_mold, material "ABS"
+  param radius = 112 mm in 111..113 mm "半寬（對邊）"
+  param height = 62 mm in 58..70 mm "高度"
+  param roof = 4 mm in 3..6 mm "頂板厚度"
+  let ceiling = height - roof
+  let board_y = 76 mm
+  // 六角燈座本體，與摺紙燈罩同一個輪廓，頂面朝下列印就不需要支撐
+  sketch body_plan on xy { outline = polygon(ring(center: [0, 0], d: 2 * radius / cos(30 deg), count: 6), corner: 8 mm) }
+  body = extrude(body_plan, height)
+  soft_top = fillet(edges(body.top, body.sides), 5 mm)
+  // 底部全開，由鋼板封底；保留抽屜導軌、隔板與螺絲柱
+  sketch room_plan on xy(ceiling) {
+    inside_all = polygon(ring(center: [0, 0], d: 2 * (radius - 3 mm) / cos(30 deg), count: 6), corner: 6 mm)
+    rails = rect(3 mm, 118 mm, center: [90.3 mm, -12 mm]) + rect(3 mm, 118 mm, center: [-90.3 mm, -12 mm])
+    back_rib = rect(183.6 mm, 5 mm, center: [0, 49.5 mm])
+    posts = repeat(circle(d: 10 mm), at: [[101 mm, -20 mm], [-101 mm, -20 mm], [60 mm, 88 mm], [-60 mm, 88 mm]])
+    outline = inside_all - rails - back_rib - posts
+  }
+  room = cut(room_plan, depth: ceiling)
+  // 抽屜前緣就是燈座的平面，前方整段打開
+  sketch door_plan on xy(ceiling - 0.8 mm) { outline = rect(177 mm, 130 mm, center: [0, -65 mm]) }
+  door = cut(door_plan, depth: ceiling - 0.8 mm)
+  // 電路板吊在頂板下方
+  sketch hang_plan on xy(40 mm) { posts = repeat(circle(d: 7 mm), at: grid(center: [0, board_y], count: [2, 2], step: [82 mm, 32 mm])) }
+  hangers = extrude(hang_plan, ceiling - 39 mm)
+  hanger_holes = hole(hangers.bottom, at: grid(center: [0, -board_y], count: [2, 2], step: [82 mm, 32 mm]), d: 2.6 mm, depth: 10 mm)
+  plate_holes = hole(body.bottom, at: [[101 mm, 20 mm], [-101 mm, 20 mm], [60 mm, -88 mm], [-60 mm, -88 mm]], d: 2.6 mm, depth: 12 mm)
+  // 燈頸由下往上鎖；中央孔讓充電線通過
+  neck_holes = hole(body.top, at: grid(center: [0, 0], count: [2, 2], step: [54 mm, 54 mm]), d: 3.4 mm)
+  wire_hole = hole(body.top, at: [0, 0], d: 12 mm)
+  // 線從中央孔往後走，隔板頂端留缺口
+  sketch wire_gap on xy(ceiling) { outline = rect(14 mm, 9 mm, center: [0, 49.5 mm]) }
+  wire_notch = cut(wire_gap, depth: 8 mm)
+  // 後方直條進氣孔，讓煙接觸感測器
+  frame rear = place(origin: [0, radius, 0], z: [0, 1, 0], x: [-1, 0, 0])
+  sketch vent_plan on rear { slits = repeat(slot(from: [0, 24 mm], to: [0, 46 mm], width: 4 mm), at: row(from: [-40 mm, 0], to: [40 mm, 0], count: 9)) }
+  vents = cut(vent_plan, depth: 14 mm)
+  sketch usb_plan on rear { outline = rect(12.4 mm, 7.4 mm, center: [0, 11 mm], corner: 2 mm) }
+  usb_hole = cut(usb_plan, depth: 14 mm)
+  // 電燈開關：在燈罩下方的空隙，不用拿開燈罩就按得到
+  button_hole = hole(body.top, at: [42 mm, -82 mm], d: 25.8 mm)
+  sketch switch_posts on xy(49.3 mm) { posts = repeat(circle(d: 6 mm), at: [[25 mm, -82 mm], [59 mm, -82 mm]]) }
+  switch_mounts = extrude(switch_posts, ceiling - 48.3 mm)
+  switch_holes = hole(switch_mounts.bottom, at: [[25 mm, 82 mm], [59 mm, 82 mm]], d: 2.6 mm, depth: 7 mm)
+  // 連線狀態燈，從正面就看得到
+  link_hole = hole(body.top, at: [-42 mm, -90 mm], d: 10.2 mm)
+  // why: 磁鐵整顆封在隔板裡，列印到一半暫停時放入，不靠膠水。前方留 0.8 mm 塑膠，不要改成開口
+  // 頂面朝下列印，列印高度 37.2 mm 時暫停，放入磁鐵再繼續
+  frame back_face = place(origin: [0, 47.8 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  sketch magnet_plan on back_face { outline = repeat(circle(d: 6.3 mm) + rect(6.3 mm, 3.2 mm, center: [0, -1.6 mm]), at: [[50 mm, 28 mm], [-50 mm, 28 mm]]) }
+  magnet_rooms = cut(magnet_plan, depth: 3.2 mm)
+  frame print_bed = place(body.top, at: [0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame neck_seat = place(origin: [0, 0, height], z: [0, 0, 1], x: [1, 0, 0])
+  frame rail = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame board_seat = place(origin: [0, board_y, 40 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame switch_seat = place(origin: [42 mm, -82 mm, 49.3 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame switch_a = place(origin: [25 mm, -82 mm, 47.7 mm], z: [0, 0, -1])
+  frame switch_b = place(origin: [59 mm, -82 mm, 47.7 mm], z: [0, 0, -1])
+  frame link_seat = place(origin: [-42 mm, -90 mm, height], z: [0, 0, 1], x: [1, 0, 0])
+  frame usb_seat = place(origin: [0, radius + 0.3 mm, 11 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame neck_a = place(origin: [27 mm, 27 mm, ceiling], z: [0, 0, -1])
+  frame neck_b = place(origin: [-27 mm, 27 mm, ceiling], z: [0, 0, -1])
+  frame neck_c = place(origin: [27 mm, -27 mm, ceiling], z: [0, 0, -1])
+  frame neck_d = place(origin: [-27 mm, -27 mm, ceiling], z: [0, 0, -1])
+  frame magnet_a = place(origin: [50 mm, 51 mm, 28 mm], z: [0, -1, 0])
+  frame magnet_b = place(origin: [-50 mm, 51 mm, 28 mm], z: [0, -1, 0])
+  // 充電保護小板貼在頂板下方
+  frame guard_seat = place(origin: [68 mm, 63 mm, ceiling], z: [0, 0, -1], x: [1, 0, 0])
+}

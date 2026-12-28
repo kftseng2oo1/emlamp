@@ -1,0 +1,28 @@
+partdown 3
+part "手套抽屜" {
+  material "PETG"
+  color "#6d7f76"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+  // 前緣與燈座六角邊齊平；整個可抽出，不用在燈罩下掏東西
+  sketch tray_plan on xy { outline = polygon(ring(center: [0, 0], d: 2 * 111.9 mm / cos(30 deg), count: 6), corner: 8 mm) & rect(175.6 mm, 158.4 mm, center: [0, -32.8 mm]) }
+  tray = extrude(tray_plan, 56.4 mm)
+  hollow = shell(open: tray.top, wall: 2.4 mm)
+  // 側板與後板降低，讓出走線與螺絲頭的空間
+  sketch low_plan on xy(60 mm) { outline = rect(200 mm, 140 mm, center: [0, 10 mm]) }
+  low_sides = cut(low_plan, depth: 15 mm)
+  // 後板螺絲座；鎖鋼螺絲讓燈座裡的磁鐵吸住
+  sketch pad_plan on xz(-46.4 mm) { pads = repeat(circle(d: 11 mm), at: [[50 mm, 28 mm], [-50 mm, 28 mm]]) }
+  pads = extrude(pad_plan, 9 mm)
+  frame print_bed = place(tray.bottom, at: [0, 0])
+  frame back = place(origin: [0, 46.4 mm, 0], z: [0, 1, 0], x: [-1, 0, 0])
+  catch_holes = hole(back, at: [[50 mm, 28 mm], [-50 mm, 28 mm]], d: 2.6 mm, depth: 8.4 mm, counterbore_d: 6.4 mm, counterbore_depth: 1.7 mm)
+  // 拉把插孔
+  sketch pin_plan on xz(125 mm) { pins = repeat(circle(d: 7.3 mm), at: [[30 mm, 28 mm], [-30 mm, 28 mm]]) }
+  pin_holes = cut(pin_plan, depth: 25 mm)
+  frame slide = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame floor_seat = place(origin: [0, -36 mm, 2.4 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame catch_a = place(origin: [50 mm, 44.7 mm, 28 mm], z: [0, 1, 0])
+  frame catch_b = place(origin: [-50 mm, 44.7 mm, 28 mm], z: [0, 1, 0])
+  frame pull_seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

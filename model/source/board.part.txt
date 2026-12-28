@@ -1,0 +1,28 @@
+partdown 3
+part "感測與藍牙電路板" {
+  // rough: 以市售模組組成的代表外形，實際零件位置依選購型號
+  color "#3f7a5a"
+  mass 60 g
+  bought
+  designation "ESP32 開發板（藍牙）+ 煙霧感測 + CO 感測 + 溫濕度 + 蜂鳴器 + 燈條用 MOSFET，90 x 40 mm 洞洞板"
+  sketch pcb_plan on xy { outline = rect(90 mm, 40 mm, corner: 3 mm) }
+  pcb = extrude(pcb_plan, 1.6 mm)
+  sketch esp_plan on pcb.top { outline = rect(18 mm, 25 mm, center: [-24 mm, 6 mm]) }
+  esp = extrude(esp_plan, 3.2 mm)
+  sketch smoke_plan on pcb.top { outline = circle(d: 24 mm, center: [26 mm, 0]) }
+  smoke_sensor = extrude(smoke_plan, 14 mm)
+  sketch co_plan on pcb.top { outline = circle(d: 14 mm, center: [2 mm, -9 mm]) }
+  co_sensor = extrude(co_plan, 10 mm)
+  sketch buzzer_plan on pcb.top { outline = circle(d: 12 mm, center: [-6 mm, 11 mm]) }
+  buzzer = extrude(buzzer_plan, 9 mm)
+  mount = hole(pcb.top, at: grid(center: [0, 0], count: [2, 2], step: [82 mm, 32 mm]), d: 3.2 mm)
+  color smoke_sensor.sides "#f2efe8"
+  color smoke_sensor.top "#d8d4ca"
+  color esp.top "#b9bdc0"
+  color co_sensor.top "#c8ccd0"
+  color co_sensor.sides "#c8ccd0"
+  color buzzer.top "#4a4a48"
+  color buzzer.sides "#4a4a48"
+  frame screw_seats = axis(mount, at: pcb.top)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,16 @@
+partdown 3
+part "連線狀態燈" {
+  // rough: 市售 10 mm 面板式三色指示燈的代表外形
+  color "#9fd8a8"
+  mass 4 g
+  bought
+  designation "面板式三色（紅綠黃）LED 指示燈 直徑 10 mm，5 V 或 3.3 V，短身 11 mm 以下"
+  // 綠燈恆亮＝連線正常；黃燈閃＝連線中斷；紅燈閃＝警報；不亮＝沒電
+  sketch lens_plan on xy { outline = circle(d: 13 mm) }
+  lens = extrude(lens_plan, 2 mm)
+  dome = fillet(edges(lens.top, lens.sides), 1.4 mm)
+  sketch body_plan on xy { outline = circle(d: 9.8 mm) }
+  body = extrude(body_plan, 11 mm, down: true)
+  color body.sides "#4a4a48"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,14 @@
+partdown 3
+part "檯燈 LED 燈條" {
+  // rough: 代表外形，實物是一條 8 mm 寬的燈條繞兩圈
+  // why: 平時的檯燈光由它負責，手電筒就不必改裝；總功率壓低，周圍塑膠才不會太熱
+  color "#fff3cf"
+  mass 12 g
+  bought
+  designation "5 V 暖白 COB LED 燈條 寬 8 mm，約 64 cm，總功率 3 W 以下，有認證"
+  sketch low_plan on xy(1.5 mm) { outline = circle(r: 51.4 mm) - circle(r: 50 mm) }
+  low_turn = extrude(low_plan, 9.1 mm)
+  sketch high_plan on xy(10.5 mm) { outline = circle(r: 51.4 mm) - circle(r: 50 mm) }
+  high_turn = extrude(high_plan, 8 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

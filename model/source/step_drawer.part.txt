@@ -1,0 +1,16 @@
+partdown 3
+part "順序標示 ②" {
+  // why: 使用者同意加的取用順序標示，貼在拉把右邊，與左邊警語對稱
+  material "Vinyl" (density: 1500 kg/m3)
+  color "#f4f1ea"
+  bought
+  designation "一般不發光貼紙 直徑 38 mm，黑字「2 手套」"
+  frame face = place(origin: [77.4 mm, -89.76 mm, 28 mm], z: [cos(30 deg), -sin(30 deg), 0], x: [sin(30 deg), cos(30 deg), 0])
+  sketch disc_plan on face { outline = circle(d: 38 mm) }
+  disc = extrude(disc_plan, 0.25 mm)
+  frame ink = place(origin: [77.61 mm, -89.88 mm, 28 mm], z: [cos(30 deg), -sin(30 deg), 0], x: [sin(30 deg), cos(30 deg), 0])
+  sketch words_plan on ink { words = import("step_2.svg", at: [0, 0]) }
+  words = extrude(words_plan, 0.1 mm)
+  color words "#1c1c1c"
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

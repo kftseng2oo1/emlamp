@@ -1,0 +1,696 @@
+{
+ "title": "Build it",
+ "about": "列印、採購與組裝步驟",
+ "show": "build",
+ "format": "4.160",
+ "inputs": [
+  "102 mm <= shade_frame.half <= 106 mm",
+  "240 mm <= shade_frame.height <= 248 mm",
+  "base.height = 62 mm",
+  "base.radius = 112 mm"
+ ],
+ "buy": [
+  {
+   "name": "{material} 線材，灰綠色",
+   "parts": [
+    "base.part",
+    "neck.part",
+    "drawer.part"
+   ],
+   "note": "約 {parts.mass as mass}，用於：{parts}",
+   "inputs": [
+    "material = PETG"
+   ]
+  },
+  {
+   "name": "{material} 線材，暖白色",
+   "parts": [
+    "shade_frame.part",
+    "stem.part",
+    "power_button.part",
+    "light_ring.part"
+   ],
+   "note": "約 {parts.mass as mass}，用於：{parts}",
+   "inputs": [
+    "material = PETG"
+   ]
+  },
+  {
+   "name": "{material} 線材，橘色",
+   "parts": [
+    "drawer_pull.part"
+   ],
+   "note": "約 {parts.mass as mass}，用於：{parts}",
+   "inputs": [
+    "material = PETG"
+   ]
+  },
+  {
+   "name": "防焰塗層布，暖白色，寬 140 cm",
+   "parts": [
+    "hood_cover.part"
+   ],
+   "note": "買 1 公尺。要有防焰標示、碰光不變黃的薄布，不含玻璃纖維、可以碰皮膚",
+   "count": 1
+  },
+  {
+   "name": "彈性羅紋布（衣服領口、袖口用的），灰綠色",
+   "note": "裁 38 x 8 cm，含縫份。要選很好拉、含彈性纖維、可以碰皮膚的。不要用褲頭那種硬鬆緊帶",
+   "count": 1
+  },
+  {
+   "name": "軟質透明 TPU 片 0.5 mm，A4",
+   "parts": [
+    "visor.part"
+   ],
+   "note": "不要買硬片，摺了會裂",
+   "count": 1
+  },
+  {
+   "name": "灰綠色粗網布 20 x 15 cm",
+   "parts": [
+    "filter_pocket.part"
+   ],
+   "count": 1
+  },
+  {
+   "name": "橘色尼龍織帶 寬 25 mm",
+   "parts": [
+    "lift_strap.part"
+   ],
+   "note": "約 30 cm",
+   "count": 1
+  },
+  {
+   "name": "防焰縫線、直徑 16 mm 的透氣孔包邊布條或雞眼扣 27 個"
+  },
+  {
+   "name": "鋼板 5 mm，雷射切割並粉體塗裝",
+   "parts": [
+    "base_plate.part"
+   ],
+   "note": "請廠商代工，用這頁下載的檔案",
+   "count": 1
+  },
+  {
+   "name": "感測模組一組",
+   "note": "ESP32-C3 SuperMini（有藍牙）、MQ-2 煙霧、ZE07-CO 一氧化碳、BME280 溫濕度（3.3 V）、5 V 有源蜂鳴器。裝好後高度 20 mm 以下。另加邏輯準位 N 通道 MOSFET（AO3400A）兩顆，控制燈條和蜂鳴器",
+   "count": 1
+  },
+  {
+   "name": "第二片 ESP32-C3（訊號發射器用）",
+   "note": "放在房間或走廊，接飯店火警盤或警報器的乾接點輸出，再用藍牙通知檯燈。另配有認證的 5 V 充電器與外殼。接線必須經飯店同意，由消防廠商施作",
+   "count": 1
+  },
+  {
+   "name": "電阻",
+   "note": "檯燈：10 kΩ 六顆、1 kΩ 一顆、330 Ω 三顆、100 Ω 兩顆。\n發射器：4.7 kΩ 兩顆、1 kΩ 一顆",
+   "count": 1
+  },
+  {
+   "name": "USB-C 母座轉接板",
+   "note": "板上要有兩顆 5.1 kΩ 電阻，外形要塞得進 12.4 x 7.4 mm 的孔",
+   "count": 1
+  },
+  {
+   "name": "可復歸保險絲 2.5 A 與 0.75 A、1N4148 二極體、100 nF 電容兩顆",
+   "note": "2.5 A 裝在總電源，0.75 A 裝在燈條",
+   "count": 1
+  },
+  {
+   "name": "有認證的 5 V 3 A USB-C 充電器與 USB-C 線兩條",
+   "count": 1
+  },
+  {
+   "name": "行動電源 10000 mAh，停電備用",
+   "note": "要有認證、輸出 5 V 3 A，並標明可以邊充邊放、停電不斷電。放在燈旁通風處，接在充電器和檯燈之間，不可裝進燈座",
+   "count": 1
+  },
+  {
+   "name": "細電線（24 AWG）、焊錫、環氧樹脂膠、薄雙面膠、魔鬼氈貼條"
+  },
+  {
+   "name": "住宅用火災警報器與一氧化碳警報器",
+   "note": "有認證的市售品，另外裝在房間。這盞燈只供展示",
+   "count": 1
+  }
+ ],
+ "tools": [
+  "3D 印表機，成型範圍 256 x 256 x 215 mm 以上",
+  "2 mm 短柄六角扳手",
+  "剪刀",
+  "美工刀",
+  "烙鐵",
+  "三用電表",
+  "針線",
+  "筆記型電腦",
+  "彈簧秤（0 到 5 公斤）",
+  "假人頭與脖子（可用圓柱包毛巾，周長 46 cm）"
+ ],
+ "steps": [
+  {
+   "title": "寫入檯燈與發射器程式",
+   "note": "電路圖與零件規格見「避難檯燈電路設計與零件規格」文件。\n兩片 ESP32 各自單獨接電腦寫入。\n發射器：每 2 秒送一次「正常」，乾接點動作時立刻改送「火警」。\n檯燈：收到正常亮綠燈；6 秒沒收到就閃黃燈並短響；火警或 MQ-2 偵測到煙就閃紅燈、長響、開燈。\nZE07-CO 只供展示讀數，不能當一氧化碳警報。ppm =（GPIO1 電壓 - 0.4）÷ 1.6 × 500。\n發射器的 GPIO0：低於 0.5 V 送「火警」，1.2 到 2.1 V 送「正常」，其他送「線路故障」。檯燈收到故障也要閃黃燈。\n先配對並加密，每筆訊號帶遞增序號。\n按鍵只切換燈條（GPIO3），不可停掉感測、藍牙或警報。",
+   "do": "laptop"
+  },
+  {
+   "title": "焊好感測電路板",
+   "note": "模組照模型位置焊在 90 x 40 mm 洞洞板。\n5 V 先經 2.5 A 保險絲，再接 ESP32 的 5V、MQ-2 與 ZE07-CO 第 15 腳，GND 全部相連。\nMQ-2 的 AO 經 10 kΩ 接 GPIO0，GPIO0 再經 10 kΩ 接 GND；ZE07-CO 第 10 腳經 1 kΩ 接 GPIO1，GPIO1 再接 100 nF 到 GND。\nBME280 接 3.3 V，SDA 接 GPIO6、SCL 接 GPIO7。\n燈條用 MOSFET：閘極經 100 Ω 接 GPIO3，並經 10 kΩ 接 GND；源極接 GND；汲極留給燈條負極。\n蜂鳴器用 MOSFET：閘極同樣方式接 GPIO10；蜂鳴器接在 5 V 與汲極之間，並聯 1N4148，有線的一端朝 5 V。",
+   "show": [
+    "board"
+   ],
+   "do": {
+    "tool": "soldering_iron",
+    "on": "board.pcb.top"
+   }
+  },
+  {
+   "title": "裝上按鈕與開關小板",
+   "note": "燈座倒放。按鈕由裡面放進圓孔。\n開關小板蓋上，鎖 2 支 M3 x 6。\n從外面按，要有清楚的一下、會彈回。",
+   "moves": [
+    {
+     "add": "power_button",
+     "on": "base",
+     "from": "-z",
+     "up": "-z"
+    },
+    {
+     "add": "switch_module",
+     "on": "base",
+     "from": "-z"
+    },
+    {
+     "add": "switch_screws",
+     "on": "switch_module",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "裝上連線狀態燈",
+   "note": "由燈座上方插入，背面點膠固定。",
+   "moves": [
+    {
+     "add": "link_light",
+     "on": "base",
+     "from": "+z",
+     "up": "+z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "裝好燈柱、充電頭與到位開關",
+   "note": "磁吸頭頂面與燈柱內的平台齊平，四周上環氧樹脂膠，接點不要沾到。\n到位開關由上方放進燈柱後面的方槽，撥桿朝插孔內，兩側點膠，膠不要沾到撥桿。\n開關的線往下走，從燈柱後方小窗穿進去，和充電線一起往下。\n燈柱插進燈頸到底並上膠。",
+   "moves": [
+    {
+     "add": "charge_lead",
+     "on": "stem",
+     "from": "-z",
+     "glue": true
+    },
+    {
+     "add": "dock_switch",
+     "on": "stem",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "stem",
+     "on": "neck",
+     "from": "+z",
+     "up": "+z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "黏上燈條",
+   "note": "支架環黏在燈頸托盤中央，缺口朝後。\n燈條繞兩圈貼在環的外側，不可繞在燈柱上，免得加熱手電筒電池。\n電線走缺口，從燈柱後方小窗穿下去。",
+   "moves": [
+    {
+     "add": "light_ring",
+     "on": "neck",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "lamp_strip",
+     "on": "light_ring",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "把摺紙燈罩鎖上托盤",
+   "note": "先鎖燈罩再裝燈座，不然鑰匙伸不進去。\n燈罩站在托盤上，大面朝正前方。\n從托盤下面鎖 3 支 M3 x 14，鎖到貼平就停。\n燈罩固定在燈上，不拿來戴。",
+   "moves": [
+    {
+     "add": "shade_frame",
+     "on": "neck",
+     "from": "+z",
+     "up": "+z"
+    },
+    {
+     "add": "shade_bolts",
+     "on": "neck",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "把燈頸鎖上燈座",
+   "note": "燈柱的電線先穿過燈座中央孔。\n從燈座裡面鎖 4 支 M3 x 14。\n鎖到貼平就停，太緊會滑牙。",
+   "moves": [
+    {
+     "add": "neck",
+     "on": "base",
+     "from": "+z"
+    },
+    {
+     "add": "neck_screws",
+     "on": "base",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key",
+     "up": "-z"
+    }
+   ]
+  },
+  {
+   "title": "裝上電源座，確認磁鐵封好",
+   "note": "電源座由外往裡塞進後方方孔，上膠，插孔不要沾膠。\n用鐵螺絲碰隔板正面兩處，都要吸得住，而且看不到磁鐵。",
+   "moves": [
+    {
+     "add": "usb_socket",
+     "on": "base",
+     "from": "+y",
+     "glue": true,
+     "up": "-z"
+    },
+    {
+     "add": [
+      "magnets"
+     ],
+     "on": "base",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "貼上充電保護小板",
+   "note": "用泡棉膠貼在燈座頂板內側。\n用過流會鎖斷的 TPS2553-1，限流電阻 49.9 kΩ，約 0.52 A，適合充電電流 0.4 A 以下的手電筒。\n手電筒充電電流較大時，要請專業人員重新選電阻。",
+   "moves": [
+    {
+     "add": "charge_guard",
+     "on": "base",
+     "from": "-z",
+     "up": "-z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "show": [
+    "base",
+    "board",
+    "charge_guard"
+   ],
+   "title": "接上所有電線",
+   "note": "先不要插電，電路板放在燈座旁，電線各留 20 cm。\n電源：5 V 與 GND 接到電路板，再分到保護小板的輸入。\n充電頭：只接保護小板的輸出與 GND，不可直接接 5 V。\n到位開關：一腳接 5 V，另一腳接保護小板的致能腳；致能腳再經 10 kΩ 接 GND。\n燈條：正極經 0.75 A 保險絲接 5 V，負極接 MOSFET 汲極。\n電燈開關：一腳接 GPIO4，另一腳接 GND；GPIO4 經 10 kΩ 接 3.3 V，並接 100 nF 到 GND。\n狀態燈：紅、黃、綠各經 330 Ω 接 GPIO5、GPIO20、GPIO21，共腳接 GND。\n電線從隔板上方缺口走，貼在頂板，不要垂進抽屜。",
+   "wires": [
+    {
+     "color": [
+      "red",
+      "black"
+     ],
+     "d": "1.5 mm",
+     "ends": [
+      "attached",
+      "solder"
+     ],
+     "from": [
+      "usb_socket",
+      0,
+      0,
+      "-15 mm"
+     ],
+     "to": [
+      "board",
+      "-34 mm",
+      "12 mm",
+      "1.6 mm"
+     ]
+    },
+    {
+     "color": [
+      "#5a8fd0",
+      "black"
+     ],
+     "d": "1.2 mm",
+     "ends": [
+      "solder",
+      "solder"
+     ],
+     "from": [
+      "switch_module",
+      0,
+      "8 mm",
+      "-1.6 mm"
+     ],
+     "to": [
+      "board",
+      "14 mm",
+      "14 mm",
+      0
+     ]
+    },
+    {
+     "color": [
+      "red",
+      "yellow",
+      "green",
+      "black"
+     ],
+     "d": "1 mm",
+     "ends": [
+      "attached",
+      "solder"
+     ],
+     "from": [
+      "link_light",
+      0,
+      0,
+      "-11 mm"
+     ],
+     "to": [
+      "board",
+      "-10 mm",
+      "-14 mm",
+      0
+     ]
+    },
+    {
+     "color": [
+      "red",
+      "black"
+     ],
+     "d": "1.5 mm",
+     "ends": [
+      "solder",
+      "solder"
+     ],
+     "from": [
+      "charge_guard",
+      0,
+      "-9 mm",
+      "2.6 mm"
+     ],
+     "to": [
+      "board",
+      "34 mm",
+      "12 mm",
+      "1.6 mm"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "鎖上電路板",
+   "note": "零件面朝下，對準四根柱子，鎖 4 支 M3 x 8。\n把多餘電線收在隔板後面。",
+   "moves": [
+    {
+     "add": "board",
+     "on": "base",
+     "from": "-z",
+     "up": "-z"
+    },
+    {
+     "add": "board_screws",
+     "on": "board",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "蓋底板前先通電測試",
+   "note": "請電機專業人員看過接線再通電。\n用三用電表確認 5 V 與 GND 沒有短路，再插 USB。\n按鍵能開關燈條。量燈條電流，5 V 時不可超過 0.6 A，超過就剪短或換低功率的。\n不放手電筒：充電頭要量到 0 V；把硬幣丟進插孔，仍要是 0 V。\n壓住到位開關並短接充電頭：要立刻斷電，不可發燙。\n拔掉發射器電源：6 秒後應閃黃燈並短響。\n短接發射器的乾接點：關燈時也要亮燈、閃紅燈、長響。\n拆開發射器的接線：要閃黃燈，不可亮綠燈。\n接上行動電源，再拔掉牆上的充電器：檯燈不可熄滅或重新開機，會的話就換一顆。\n發燙或有異味就立刻拔掉。",
+   "do": "timer"
+  },
+  {
+   "title": "鎖上鋼底板與腳墊",
+   "note": "先用銼刀磨掉鋼板邊緣和孔邊的毛邊，磨時戴手套與護目鏡。\n鋼底板對齊燈座，鎖 4 支 M3 x 16。\n六個腳墊貼在六個角。",
+   "moves": [
+    {
+     "add": "base_plate",
+     "on": "base",
+     "from": "-z",
+     "up": "-z"
+    },
+    {
+     "add": "plate_screws",
+     "on": "base_plate",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "feet",
+     "on": "base_plate",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "組好手套抽屜",
+   "note": "拉把插進前板兩孔，從裡面上膠。\n後板鎖 2 支 M3 x 6 鍍鋅鋼螺絲，頭要沉到與表面齊平。不鏽鋼吸不住。\n貼上夜光警語。\n手套袖口反摺，平放兩層。",
+   "moves": [
+    {
+     "add": "drawer_pull",
+     "on": "drawer",
+     "from": "-y",
+     "glue": true,
+     "up": "+z"
+    },
+    {
+     "add": "catch_screws",
+     "on": "drawer",
+     "from": "+y",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "warn_drawer",
+     "on": "drawer",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "gloves",
+     "on": "drawer",
+     "from": "+z"
+    },
+    {
+     "add": "glove_right",
+     "on": "gloves",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "把抽屜推進燈座",
+   "note": "推到磁鐵吸住。整個抽屜應該能一手拉出來。",
+   "moves": [
+    {
+     "add": "drawer",
+     "on": "base",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "裁布並縫成面罩",
+   "note": "用紙包住摺紙燈罩描出每一面，四周加 1 cm 縫份再裁布。\n下圍不要跟著燈罩收窄，要留 78 cm 以上，讓最寬處和頭都過得去；頭頂用兩層布。\n開好視窗孔、濾棉孔，後腦開 27 個 16 mm 透氣孔並包邊。\n透氣孔不可縮小或縫起來。",
+   "show": [
+    "hood_cover"
+   ],
+   "do": {
+    "tool": "sewing_machine",
+    "on": "hood_cover.skin_high.top"
+   }
+  },
+  {
+   "title": "做伸縮頸帶並縫上",
+   "note": "羅紋布對摺成 30 mm 寬，接成一圈，不拉時周長 36 cm。接縫放後面，用會伸縮的鋸齒縫。\n把帶子拉開，平均縫在 78 cm 的布下緣，也用鋸齒縫。\n縫好後要能拉到 78 cm 不斷線。\n不要再加繩子、繩扣、鈕扣或拉鍊。",
+   "show": [
+    "hood_cover"
+   ],
+   "do": {
+    "tool": "sewing_machine",
+    "on": "hood_cover.neck_band"
+   }
+  },
+  {
+   "title": "縫上透明視窗",
+   "note": "軟片放在布的內側，四邊壓 6 mm 車縫。\n斜邊順著布的摺線彎，不要硬摺。",
+   "moves": [
+    {
+     "add": "visor",
+     "on": "hood_cover",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "縫上提帶",
+   "note": "織帶彎成拱形，兩腳在頭頂雙層布上重疊 3 cm，車口字形加交叉。\n縫好後抓著用力往上拉，縫線不可以鬆。",
+   "moves": [
+    {
+     "add": "lift_strap",
+     "on": "hood_cover",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "裝上濾棉袋",
+   "note": "濾棉放進網袋，四邊用魔鬼氈貼在視窗下方，要能一把撕下。\n這片濾棉擋不住一氧化碳，只供展示。",
+   "moves": [
+    {
+     "add": "filter_pad",
+     "on": "hood_cover",
+     "from": "-y"
+    },
+    {
+     "add": "filter_pocket",
+     "on": "hood_cover",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "用彈簧秤測頸帶，不合格不能戴",
+   "note": "兩根圓棒放進頸帶裡，往兩邊拉開量。\n拉到兩棒外側相距 23 cm（等於 46 cm 的脖子）：不可超過 0.5 公斤。\n拉到 33 cm（等於頭加眼鏡）：不可超過 1.2 公斤。\n再把面罩戴到假人頭上，抓提帶單手往上拉：3 公斤以內就要整個脫下。\n從前面和側面勾住頸帶拉也一樣，要滑出來，不可卡在下巴。\n有一項不合格，就換更軟的布重做。全部合格前不要給人試戴。",
+   "show": [
+    "hood_cover"
+   ]
+  },
+  {
+   "title": "貼上夜光警語",
+   "note": "用蓄光夜光貼標。一張貼在視窗上方外面，一張貼在同一位置的裡面。\n照光後關燈，要看得清楚「火災時勿戴，立即離開」。\n這兩張一定要貼，撕壞就換新。",
+   "moves": [
+    {
+     "add": "warn_front",
+     "on": "hood_cover",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "warn_inside",
+     "on": "hood_cover",
+     "from": "-z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "貼上順序標示",
+   "note": "先用酒精擦乾淨、晾乾再貼。\n①貼在面罩頂上、提帶前方，邊緣車一圈。\n②貼在抽屜拉把右邊。\n③繞手電筒頭一圈，不要蓋住燈光、開關、散熱孔和接點。\n這三張用一般不發光的貼紙，不要換成夜光的。",
+   "moves": [
+    {
+     "add": "step_hood",
+     "on": "hood_cover",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "step_torch",
+     "on": "torch",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "step_drawer",
+     "on": "drawer",
+     "from": "-y",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "放上手電筒，罩上軟面罩",
+   "note": "手電筒只用未改裝的成品，不可拆開或改接鋰電池。\n從燈罩上方放進燈柱，到位後才會開始充電；抽起來要自動亮。\n軟面罩從上往下罩住燈罩，視窗朝前，頸帶拉過最寬處，套到燈罩下緣。\n長時間不展示就把面罩拿下來平放，頸帶才不會鬆掉。\n第一次開燈 1 小時後，摸燈條支架環和面罩布，燙手就停用，改用更低功率的燈條。",
+   "moves": [
+    {
+     "add": "torch",
+     "on": "stem",
+     "from": "+z",
+     "up": "+z"
+    },
+    {
+     "add": "hood_cover",
+     "on": "neck",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "實際演練一次",
+   "note": "關掉燈光，再讓發射器送火警：燈要亮、紅燈閃、蜂鳴器響。\n提起軟面罩，拉出抽屜拿手套，抽出手電筒（要自動亮）。\n頸帶還沒用彈簧秤測合格前，不要試戴，用假人頭示範。\n合格後也只限成人試戴，先拿掉濾棉，每次不超過 1 分鐘，旁邊要有人。\n脫下：抓提帶往上拉。\n這是展示品，頸帶貼合也不防煙，不可帶進有煙的地方。",
+   "do": {
+    "tool": "hand",
+    "on": "lift_strap"
+   }
+  },
+  {
+   "title": "日後做認證版要換的地方",
+   "note": "這一步不用做，給廠商參考。\n後腦 27 個透氣孔：封閉，改在口鼻前裝吐氣單向閥。\n前方濾棉袋：改成認證的一氧化碳逃生濾罐與接座。\n頸帶與縫線：改成氣密材質與熔接。\n改完要整個面罩送驗（例如 EN 403），通過前不可拿來逃生。",
+   "show": [
+    "hood_cover",
+    "filter_pocket"
+   ]
+  }
+ ],
+ "flexible": [
+  "hood_cover",
+  "lift_strap",
+  "visor",
+  "filter_pocket",
+  "filter_pad",
+  "gloves",
+  "glove_right",
+  "magnets",
+  "lamp_strip",
+  "warn_front",
+  "warn_inside",
+  "warn_drawer",
+  "step_hood",
+  "step_torch",
+  "step_drawer"
+ ],
+ "making": [
+  {
+   "parts": [
+    "base.part"
+   ],
+   "inputs": [
+    "method = print"
+   ],
+   "steps": [
+    {
+     "title": "列印燈座，中途放入磁鐵",
+     "note": "頂面朝下列印。在切片軟體設定：列印高度 37.2 mm 時暫停。\n暫停後，把 2 顆 6 x 3 mm 磁鐵立著放進隔板的兩個凹槽，要完全低於表面。\n繼續列印，把磁鐵整顆封住。\n沒有封住或外露就不要用，重印一次。",
+     "do": {
+      "tool": "printer_3d"
+     }
+    }
+   ]
+  }
+ ]
+}

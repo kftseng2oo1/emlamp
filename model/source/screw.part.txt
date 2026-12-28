@@ -1,0 +1,14 @@
+partdown 3
+part "M3 圓頭螺絲" {
+  material "304 stainless"
+  color "#c9ccd0"
+  bought
+  designation "ISO 7380 M3 x {length:mm}"
+  param length = 20 mm in 6..40 mm "長度"
+  sketch head_plan on xy { outline = circle(d: 5.6 mm) }
+  head = extrude(head_plan, 1.65 mm)
+  sketch shank_plan on xy(0.1 mm) { outline = circle(d: 3 mm) }
+  shank = extrude(shank_plan, length + 0.1 mm, down: true)
+  socket = hole(head.top, at: [0, 0], d: 2 mm, depth: 1 mm)
+  frame under = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

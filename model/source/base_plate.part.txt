@@ -1,0 +1,20 @@
+partdown 3
+part "鋼製配重底板" {
+  material "1018 steel"
+  color "#5c6c64"
+  made by laser then coat
+  or made by waterjet then coat, material "1018 steel"
+  // why: 燈罩又高又常被單手拿起，靠這片鋼板的重量讓燈座較不容易倒
+  param thick = 5 mm in 4..8 mm "厚度"
+  param radius = 112 mm in 111..113 mm "半寬（對邊）"
+  sketch plate_plan on xy { outline = polygon(ring(center: [0, 0], d: 2 * radius / cos(30 deg), count: 6), corner: 8 mm) }
+  plate = extrude(plate_plan, thick, down: true)
+  screws = hole(plate.bottom, at: [[101 mm, 20 mm], [-101 mm, 20 mm], [60 mm, -88 mm], [-60 mm, -88 mm]], d: 3.4 mm)
+  frame top = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame screw_a = place(origin: [101 mm, -20 mm, -thick], z: [0, 0, -1])
+  frame screw_b = place(origin: [-101 mm, -20 mm, -thick], z: [0, 0, -1])
+  frame screw_c = place(origin: [60 mm, 88 mm, -thick], z: [0, 0, -1])
+  frame screw_d = place(origin: [-60 mm, 88 mm, -thick], z: [0, 0, -1])
+  // why: 六個腳墊放在六個角，支撐範圍比四個大，較不易倒
+  frame feet_seats = spin(place(origin: [116 mm, 0, -thick], z: [0, 0, 1], x: [1, 0, 0]), count: 6, about: z)
+}

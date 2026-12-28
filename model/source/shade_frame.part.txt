@@ -1,0 +1,69 @@
+partdown 3
+part "摺紙燈罩" {
+  // why: 使用者選了多角摺紙形。燈罩固定在燈上，罩在外面的軟面罩才是拿來戴的
+  material "PETG"
+  color "#efe7d6"
+  made by print(walls: 5, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+  param half = 105 mm in 102..106 mm "半寬（對邊）"
+  param height = 246 mm in 230..248 mm "高度"
+  param wall = 3.6 mm in 3.2..4 mm "厚度"
+  let h0 = half
+  // 摺紙多面體的截面：z 高度、g 往外加的厚度。六個大面與六個斜面交錯
+  let waist = 84 mm
+  let half_side = formula(da, db, is: (db - da * cos(30 deg)) / sin(30 deg))
+  let section = formula(da, db, is: polygon([[da * cos(-90 deg) + half_side(da, db) * sin(-90 deg), da * sin(-90 deg) - half_side(da, db) * cos(-90 deg)], [da * cos(-90 deg) - half_side(da, db) * sin(-90 deg), da * sin(-90 deg) + half_side(da, db) * cos(-90 deg)], [da * cos(-30 deg) + half_side(da, db) * sin(-30 deg), da * sin(-30 deg) - half_side(da, db) * cos(-30 deg)], [da * cos(-30 deg) - half_side(da, db) * sin(-30 deg), da * sin(-30 deg) + half_side(da, db) * cos(-30 deg)], [da * cos(30 deg) + half_side(da, db) * sin(30 deg), da * sin(30 deg) - half_side(da, db) * cos(30 deg)], [da * cos(30 deg) - half_side(da, db) * sin(30 deg), da * sin(30 deg) + half_side(da, db) * cos(30 deg)], [da * cos(90 deg) + half_side(da, db) * sin(90 deg), da * sin(90 deg) - half_side(da, db) * cos(90 deg)], [da * cos(90 deg) - half_side(da, db) * sin(90 deg), da * sin(90 deg) + half_side(da, db) * cos(90 deg)], [da * cos(150 deg) + half_side(da, db) * sin(150 deg), da * sin(150 deg) - half_side(da, db) * cos(150 deg)], [da * cos(150 deg) - half_side(da, db) * sin(150 deg), da * sin(150 deg) + half_side(da, db) * cos(150 deg)], [da * cos(210 deg) + half_side(da, db) * sin(210 deg), da * sin(210 deg) - half_side(da, db) * cos(210 deg)], [da * cos(210 deg) - half_side(da, db) * sin(210 deg), da * sin(210 deg) + half_side(da, db) * cos(210 deg)]]))
+  let da_low = formula(z, g, is: h0 + g - (waist - z) * 0.25)
+  let db_low = formula(z, g, is: (h0 + g) / cos(30 deg) - 1 mm - (waist - z) * 0.407)
+  let da_up = formula(z, g, is: h0 + g - (z - waist) * 0.1136)
+  let db_up = formula(z, g, is: (h0 + g) / cos(30 deg) - 1 mm - (z - waist) * 0.2)
+  // why: 下面收窄，面罩的伸縮頸帶套在這裡只拉開約六成，不會一直繃到最緊
+  // 有稜有角的外形：上下兩圈斜面在腰線相接
+  sketch body_a on xy(0 mm) { outline = section(da_low(0 mm, 0 mm), db_low(0 mm, 0 mm)) }
+  sketch body_b on xy(waist) { outline = section(da_low(waist, 0 mm), db_low(waist, 0 mm)) }
+  sketch body_c on xy(height) { outline = section(da_up(height, 0 mm), db_up(height, 0 mm)) }
+  body_low = loft([body_a, body_b])
+  body_high = loft([body_b, body_c])
+  // 上下全開：從上面就能抽出手電筒
+  sketch room_a on xy(0 mm) { outline = section(da_low(0 mm, -wall), db_low(0 mm, -wall)) }
+  sketch room_b on xy(waist) { outline = section(da_low(waist, -wall), db_low(waist, -wall)) }
+  sketch room_c on xy(height - 14 mm) { outline = section(da_up(height - 14 mm, -wall), db_up(height - 14 mm, -wall)) }
+  room_low = cut(loft: [room_a, room_b])
+  room_high = cut(loft: [room_b, room_c])
+  // why: 上緣往內加厚成斜邊，沒有它時手一撐就會壓垮
+  sketch lip_plan on xy(height) { outline = section(da_up(height, -wall - 11 mm), db_up(height, -wall - 11 mm)) }
+  lip = cut(loft: [room_c, lip_plan])
+  // 每一面挖空，只留摺線上的肋，燈光從這裡透出來
+  let rib = 8 mm
+  let wu = formula(z, is: half_side(da_up(z, 0 mm), db_up(z, 0 mm)) - rib)
+  let wl = formula(z, is: half_side(da_low(z, 0 mm), db_low(z, 0 mm)) - rib)
+  sketch front_up on xz(200 mm) { gap = polygon([[-wu(waist + 5 mm), waist + 5 mm], [wu(waist + 5 mm), waist + 5 mm], [wu(height - 12 mm), height - 12 mm], [-wu(height - 12 mm), height - 12 mm]], corner: 3 mm) }
+  big_gaps = cut(front_up, depth: 200 mm)
+  // 下排再加兩道斜肋，像摺痕，也讓列印時的架橋變短
+  sketch front_low on xz(200 mm) {
+    gap = polygon([[-wl(18 mm), 18 mm], [wl(18 mm), 18 mm], [wl(waist - 5 mm), waist - 5 mm], [-wl(waist - 5 mm), waist - 5 mm]], corner: 3 mm)
+    folds = stroke([[-wl(12 mm), 12 mm], [0, waist], [wl(12 mm), 12 mm]], width: 6 mm)
+    outline = gap - folds
+  }
+  low_gaps = cut(front_low, depth: 200 mm)
+  frame corner_up = place(origin: [200 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  let cu = formula(z, is: (da_up(z, 0 mm) - db_up(z, 0 mm) * cos(30 deg)) / sin(30 deg) - rib)
+  let cl = formula(z, is: (da_low(z, 0 mm) - db_low(z, 0 mm) * cos(30 deg)) / sin(30 deg) - rib)
+  sketch side_gap on corner_up {
+    up = polygon([[-1 mm, 125 mm], [1 mm, 125 mm], [cu(height - 12 mm), height - 12 mm], [-cu(height - 12 mm), height - 12 mm]], corner: 0.5 mm)
+    low = polygon([[-cl(18 mm), 18 mm], [cl(18 mm), 18 mm], [1 mm, 56 mm], [-1 mm, 56 mm]], corner: 0.5 mm)
+    outline = up + low
+  }
+  side_gaps = cut(side_gap, depth: 200 mm)
+  more_big = spin(big_gaps, count: 6, about: z)
+  more_low = spin(low_gaps, count: 6, about: z)
+  more_side = spin(side_gaps, count: 6, about: z)
+  // 三個螺絲座，從托盤下面鎖上來，拿面罩時燈罩不會跟著起來
+  sketch pad_plan on xz { pad = polygon([[66 mm, 0], [84 mm, 0], [89 mm, 13 mm], [66 mm, 13 mm]]) }
+  pad = extrude(pad_plan, 20 mm, both: true)
+  more_pads = spin(pad, count: 3, about: z)
+  frame below = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  screw_holes = hole(below, at: ring(center: [0, 0], d: 148 mm, count: 3), d: 2.6 mm, depth: 10 mm)
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1])
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

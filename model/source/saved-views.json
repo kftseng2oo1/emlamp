@@ -1,0 +1,1 @@
+{"views": [{"name": "拆開取用", "explode": 0.6}, {"name": "摺紙燈罩", "hidden": ["hood_cover", "visor", "filter_pocket", "filter_pad", "lift_strap", "warn_front", "warn_inside", "step_hood"]}, {"name": "內部", "look": "right", "section": {"axis": "x", "at": 0.5}}]}

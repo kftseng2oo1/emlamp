@@ -1,0 +1,32 @@
+partdown 3
+part "透明視窗" {
+  // rough: 軟質透明片，沿摺線有折痕；縫在布的內側
+  material "Clear TPU film" (density: 1200 kg/m3)
+  color "#cfe3ea"
+  made by cut then sew
+  use shade = part("shade_frame.part")
+  let h0 = shade.half
+  // 摺紙多面體的截面：z 高度、g 往外加的厚度。六個大面與六個斜面交錯
+  let waist = 84 mm
+  let half_side = formula(da, db, is: (db - da * cos(30 deg)) / sin(30 deg))
+  let section = formula(da, db, is: polygon([[da * cos(-90 deg) + half_side(da, db) * sin(-90 deg), da * sin(-90 deg) - half_side(da, db) * cos(-90 deg)], [da * cos(-90 deg) - half_side(da, db) * sin(-90 deg), da * sin(-90 deg) + half_side(da, db) * cos(-90 deg)], [da * cos(-30 deg) + half_side(da, db) * sin(-30 deg), da * sin(-30 deg) - half_side(da, db) * cos(-30 deg)], [da * cos(-30 deg) - half_side(da, db) * sin(-30 deg), da * sin(-30 deg) + half_side(da, db) * cos(-30 deg)], [da * cos(30 deg) + half_side(da, db) * sin(30 deg), da * sin(30 deg) - half_side(da, db) * cos(30 deg)], [da * cos(30 deg) - half_side(da, db) * sin(30 deg), da * sin(30 deg) + half_side(da, db) * cos(30 deg)], [da * cos(90 deg) + half_side(da, db) * sin(90 deg), da * sin(90 deg) - half_side(da, db) * cos(90 deg)], [da * cos(90 deg) - half_side(da, db) * sin(90 deg), da * sin(90 deg) + half_side(da, db) * cos(90 deg)], [da * cos(150 deg) + half_side(da, db) * sin(150 deg), da * sin(150 deg) - half_side(da, db) * cos(150 deg)], [da * cos(150 deg) - half_side(da, db) * sin(150 deg), da * sin(150 deg) + half_side(da, db) * cos(150 deg)], [da * cos(210 deg) + half_side(da, db) * sin(210 deg), da * sin(210 deg) - half_side(da, db) * cos(210 deg)], [da * cos(210 deg) - half_side(da, db) * sin(210 deg), da * sin(210 deg) + half_side(da, db) * cos(210 deg)]]))
+  let da_low = formula(z, g, is: h0 + g - (waist - z) * 0.25)
+  let db_low = formula(z, g, is: (h0 + g) / cos(30 deg) - 1 mm - (waist - z) * 0.407)
+  let da_up = formula(z, g, is: h0 + g - (z - waist) * 0.1136)
+  let db_up = formula(z, g, is: (h0 + g) / cos(30 deg) - 1 mm - (z - waist) * 0.2)
+  sketch film_a on xy(20 mm) { outline = section(da_low(20 mm, 1.95 mm), db_low(20 mm, 1.95 mm)) }
+  sketch film_b on xy(waist) { outline = section(da_low(waist, 1.95 mm), db_low(waist, 1.95 mm)) }
+  sketch film_c on xy(230 mm) { outline = section(da_up(230 mm, 1.95 mm), db_up(230 mm, 1.95 mm)) }
+  film_low = loft([film_a, film_b])
+  film_high = loft([film_b, film_c])
+  sketch inside_a on xy(20 mm) { outline = section(da_low(20 mm, 1.4 mm), db_low(20 mm, 1.4 mm)) }
+  sketch inside_b on xy(waist) { outline = section(da_low(waist, 1.4 mm), db_low(waist, 1.4 mm)) }
+  sketch inside_c on xy(230 mm) { outline = section(da_up(230 mm, 1.4 mm), db_up(230 mm, 1.4 mm)) }
+  inside_low = cut(loft: [inside_a, inside_b])
+  inside_high = cut(loft: [inside_b, inside_c])
+  sketch window_plan on xz(200 mm) { window = polygon([[-74 mm, 122 mm], [-56 mm, 178 mm], [56 mm, 178 mm], [74 mm, 122 mm], [58 mm, 94 mm], [-58 mm, 94 mm]], corner: 5 mm) }
+  window = cut(window_plan, outside: true)
+  sketch front_plan on xy(300 mm) { front = rect(300 mm, 200 mm, center: [0, -140 mm]) }
+  front = cut(front_plan, outside: true)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

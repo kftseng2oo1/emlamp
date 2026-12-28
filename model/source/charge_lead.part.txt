@@ -1,0 +1,12 @@
+partdown 3
+part "磁吸充電頭" {
+  // rough: 代表外形，電線未畫出
+  color "#c9ccd0"
+  mass 12 g
+  bought
+  designation "手電筒原廠配對的 5 V 磁吸充電線，磁吸端外徑 11.5 mm 以下"
+  // 頂面與手電筒底部貼合，由燈柱下方往上裝入後上膠
+  sketch tip_plan on xy { outline = circle(d: 11.5 mm) }
+  tip = extrude(tip_plan, 14 mm, down: true)
+  frame face = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

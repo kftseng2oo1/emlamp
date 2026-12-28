@@ -1,0 +1,26 @@
+partdown 3
+part "面罩內側警語貼標" {
+  // why: 使用者選的：黑暗中發光的是警語，不是取用順序，免得摸黑時像在叫人戴上。不要縮小或拿掉
+  material "Vinyl" (density: 1300 kg/m3)
+  color "#d3ecb0"
+  bought
+  designation "蓄光夜光布用貼標 52 x 44 mm，黑字：展示品，火災時勿戴，立即離開；不防煙、不防一氧化碳"
+  use shade = part("shade_frame.part")
+  let h0 = shade.half
+  // 摺紙多面體的截面：z 高度、g 往外加的厚度。六個大面與六個斜面交錯
+  let waist = 84 mm
+  let half_side = formula(da, db, is: (db - da * cos(30 deg)) / sin(30 deg))
+  let section = formula(da, db, is: polygon([[da * cos(-90 deg) + half_side(da, db) * sin(-90 deg), da * sin(-90 deg) - half_side(da, db) * cos(-90 deg)], [da * cos(-90 deg) - half_side(da, db) * sin(-90 deg), da * sin(-90 deg) + half_side(da, db) * cos(-90 deg)], [da * cos(-30 deg) + half_side(da, db) * sin(-30 deg), da * sin(-30 deg) - half_side(da, db) * cos(-30 deg)], [da * cos(-30 deg) - half_side(da, db) * sin(-30 deg), da * sin(-30 deg) + half_side(da, db) * cos(-30 deg)], [da * cos(30 deg) + half_side(da, db) * sin(30 deg), da * sin(30 deg) - half_side(da, db) * cos(30 deg)], [da * cos(30 deg) - half_side(da, db) * sin(30 deg), da * sin(30 deg) + half_side(da, db) * cos(30 deg)], [da * cos(90 deg) + half_side(da, db) * sin(90 deg), da * sin(90 deg) - half_side(da, db) * cos(90 deg)], [da * cos(90 deg) - half_side(da, db) * sin(90 deg), da * sin(90 deg) + half_side(da, db) * cos(90 deg)], [da * cos(150 deg) + half_side(da, db) * sin(150 deg), da * sin(150 deg) - half_side(da, db) * cos(150 deg)], [da * cos(150 deg) - half_side(da, db) * sin(150 deg), da * sin(150 deg) + half_side(da, db) * cos(150 deg)], [da * cos(210 deg) + half_side(da, db) * sin(210 deg), da * sin(210 deg) - half_side(da, db) * cos(210 deg)], [da * cos(210 deg) - half_side(da, db) * sin(210 deg), da * sin(210 deg) + half_side(da, db) * cos(210 deg)]]))
+  let da_low = formula(z, g, is: h0 + g - (waist - z) * 0.25)
+  let db_low = formula(z, g, is: (h0 + g) / cos(30 deg) - 1 mm - (waist - z) * 0.407)
+  let da_up = formula(z, g, is: h0 + g - (z - waist) * 0.1136)
+  let db_up = formula(z, g, is: (h0 + g) / cos(30 deg) - 1 mm - (z - waist) * 0.2)
+  frame face = place(origin: [0, -da_up(211 mm, 1.95 mm), 211 mm], z: [0, 1, -0.1136], x: [-1, 0, 0])
+  frame ink = place(origin: [0, -da_up(211 mm, 1.7 mm), 211 mm], z: [0, 1, -0.1136], x: [-1, 0, 0])
+  sketch plan on face { outline = rect(52 mm, 44 mm, corner: 2 mm) }
+  strip = extrude(plan, 0.25 mm)
+  sketch words_plan on ink { words = import("warn_drawer.svg", at: [0, 0], width: 46 mm) }
+  words = extrude(words_plan, 0.1 mm)
+  color words "#1c1c1c"
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

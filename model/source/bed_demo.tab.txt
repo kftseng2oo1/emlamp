@@ -1,0 +1,2070 @@
+{
+ "title": "臥床避難示範",
+ "about": "床上的人戴面罩和手套，走向出口",
+ "show": "world",
+ "format": "4.160",
+ "physics": 8,
+ "result": "illustrated",
+ "floor": {
+  "material": "floorboards",
+  "z": "-900 mm"
+ },
+ "place": {
+  "sky": "evening",
+  "walls": {
+   "x": [
+    "-3.1 m",
+    "3.5 m"
+   ],
+   "y": [
+    "-3.6 m",
+    "170 mm"
+   ],
+   "high": "2.6 m",
+   "material": "plaster",
+   "color": "#d9ddd2"
+  }
+ },
+ "design": {
+  "loose": [
+   "hood_cover",
+   "torch",
+   "drawer",
+   "gloves",
+   "glove_right"
+  ],
+  "standIns": {
+   "visor": [],
+   "link_light": [],
+   "switch_module": [],
+   "lift_strap": [],
+   "filter_pad": [],
+   "charge_lead": [],
+   "neck": [
+    {
+     "cylinder": [
+      "100 mm",
+      "14 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "7 mm"
+     ]
+    },
+    {
+     "cylinder": [
+      "88 mm",
+      "16 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "22 mm"
+     ]
+    },
+    {
+     "cylinder": [
+      "150 mm",
+      "8 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "38 mm"
+     ]
+    },
+    {
+     "cylinder": [
+      "190 mm",
+      "8 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "48 mm"
+     ]
+    }
+   ],
+   "torch": [
+    {
+     "cylinder": [
+      "32.0 mm",
+      "75.0 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "38.0 mm"
+     ]
+    },
+    {
+     "cylinder": [
+      "37.0 mm",
+      "105.0 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "128.0 mm"
+     ]
+    }
+   ],
+   "stem": [
+    {
+     "cylinder": [
+      "38.0 mm",
+      "4.0 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "42.0 mm"
+     ]
+    },
+    {
+     "box": [
+      "3.0 mm",
+      "7.7 mm",
+      "60.0 mm"
+     ],
+     "at": [
+      "18.1 mm",
+      "0.0 mm",
+      "80.0 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "0.0 deg"
+     ]
+    },
+    {
+     "box": [
+      "3.0 mm",
+      "7.7 mm",
+      "60.0 mm"
+     ],
+     "at": [
+      "16.7 mm",
+      "6.9 mm",
+      "80.0 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "22.5 deg"
+     ]
+    },
+    {
+     "box": [
+      "3.0 mm",
+      "7.7 mm",
+      "60.0 mm"
+     ],
+     "at": [
+      "12.8 mm",
+      "12.8 mm",
+      "80.0 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "45.0 deg"
+     ]
+    },
+    {
+     "box": [
+      "3.0 mm",
+      "7.7 mm",
+      "60.0 mm"
+     ],
+     "at": [
+      "6.9 mm",
+      "16.7 mm",
+      "80.0 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "67.5 deg"
+     ]
+    },
+    {
+     "box": [
+      "3.0 mm",
+      "7.7 mm",
+      "60.0 mm"
+     ],
+     "at": [
+      "0.0 mm",
+      "18.1 mm",
+      "80.0 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "90.0 deg"
+     ]
+    },
+    {
+     "box": [
+      "3.0 mm",
+      "7.7 mm",
+      "60.0 mm"
+     ],
+     "at": [
+      "-6.9 mm",
+      "16.7 mm",
+      "80.0 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "112.5 deg"
+     ]
+    },
+    {
+     "box": [
+      "3.0 mm",
+      "7.7 mm",
+      "60.0 mm"
+     ],
+     "at": [
+      "-12.8 mm",
+      "12.8 mm",
+      "80.0 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "135.0 deg"
+     ]
+    },
+    {
+     "box": [
+      "3.0 mm",
+      "7.7 mm",
+      "60.0 mm"
+     ],
+     "at": [
+      "-16.7 mm",
+      "6.9 mm",
+      "80.0 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "157.5 deg"
+     ]
+    },
+    {
+     "box": [
+      "3.0 mm",
+      "7.7 mm",
+      "60.0 mm"
+     ],
+     "at": [
+      "-18.1 mm",
+      "0.0 mm",
+      "80.0 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "180.0 deg"
+     ]
+    },
+    {
+     "box": [
+      "3.0 mm",
+      "7.7 mm",
+      "60.0 mm"
+     ],
+     "at": [
+      "-16.7 mm",
+      "-6.9 mm",
+      "80.0 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "202.5 deg"
+     ]
+    },
+    {
+     "box": [
+      "3.0 mm",
+      "7.7 mm",
+      "60.0 mm"
+     ],
+     "at": [
+      "-12.8 mm",
+      "-12.8 mm",
+      "80.0 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "225.0 deg"
+     ]
+    },
+    {
+     "box": [
+      "3.0 mm",
+      "7.7 mm",
+      "60.0 mm"
+     ],
+     "at": [
+      "-6.9 mm",
+      "-16.7 mm",
+      "80.0 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "247.5 deg"
+     ]
+    },
+    {
+     "box": [
+      "3.0 mm",
+      "7.7 mm",
+      "60.0 mm"
+     ],
+     "at": [
+      "-0.0 mm",
+      "-18.1 mm",
+      "80.0 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "270.0 deg"
+     ]
+    },
+    {
+     "box": [
+      "3.0 mm",
+      "7.7 mm",
+      "60.0 mm"
+     ],
+     "at": [
+      "6.9 mm",
+      "-16.7 mm",
+      "80.0 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "292.5 deg"
+     ]
+    },
+    {
+     "box": [
+      "3.0 mm",
+      "7.7 mm",
+      "60.0 mm"
+     ],
+     "at": [
+      "12.8 mm",
+      "-12.8 mm",
+      "80.0 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "315.0 deg"
+     ]
+    },
+    {
+     "box": [
+      "3.0 mm",
+      "7.7 mm",
+      "60.0 mm"
+     ],
+     "at": [
+      "16.7 mm",
+      "-6.9 mm",
+      "80.0 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "337.5 deg"
+     ]
+    }
+   ],
+   "base": [
+    {
+     "box": [
+      "150.0 mm",
+      "110.0 mm",
+      "4.0 mm"
+     ],
+     "at": [
+      "0.0 mm",
+      "-5.0 mm",
+      "60.0 mm"
+     ]
+    },
+    {
+     "box": [
+      "200 mm",
+      "60.0 mm",
+      "4.0 mm"
+     ],
+     "at": [
+      "0.0 mm",
+      "20.0 mm",
+      "60.0 mm"
+     ]
+    },
+    {
+     "box": [
+      "3.0 mm",
+      "118.0 mm",
+      "56.0 mm"
+     ],
+     "at": [
+      "90.3 mm",
+      "-12.0 mm",
+      "29.0 mm"
+     ]
+    },
+    {
+     "box": [
+      "3.0 mm",
+      "118.0 mm",
+      "56.0 mm"
+     ],
+     "at": [
+      "-90.3 mm",
+      "-12.0 mm",
+      "29.0 mm"
+     ]
+    },
+    {
+     "box": [
+      "180.0 mm",
+      "5.0 mm",
+      "56.0 mm"
+     ],
+     "at": [
+      "0.0 mm",
+      "49.5 mm",
+      "29.0 mm"
+     ]
+    }
+   ],
+   "drawer": [
+    {
+     "box": [
+      "174.0 mm",
+      "110 mm",
+      "2.4 mm"
+     ],
+     "at": [
+      "0.0 mm",
+      "-12 mm",
+      "1.2 mm"
+     ]
+    },
+    {
+     "box": [
+      "120 mm",
+      "3.0 mm",
+      "54.0 mm"
+     ],
+     "at": [
+      "0.0 mm",
+      "-109 mm",
+      "28.0 mm"
+     ]
+    },
+    {
+     "box": [
+      "2.4 mm",
+      "110 mm",
+      "40.0 mm"
+     ],
+     "at": [
+      "86.0 mm",
+      "-10 mm",
+      "20.0 mm"
+     ]
+    },
+    {
+     "box": [
+      "2.4 mm",
+      "110 mm",
+      "40.0 mm"
+     ],
+     "at": [
+      "-86.0 mm",
+      "-10 mm",
+      "20.0 mm"
+     ]
+    },
+    {
+     "box": [
+      "172.0 mm",
+      "2.4 mm",
+      "40.0 mm"
+     ],
+     "at": [
+      "0.0 mm",
+      "45.0 mm",
+      "20.0 mm"
+     ]
+    }
+   ],
+   "light_ring": [],
+   "lamp_strip": [],
+   "dock_switch": [],
+   "charge_guard": [],
+   "warn_front": [],
+   "warn_inside": [],
+   "warn_drawer": [],
+   "catch_screws": [],
+   "step_hood": [],
+   "step_torch": [],
+   "step_drawer": [],
+   "hood_cover": [
+    {
+     "box": [
+      "12 mm",
+      "12 mm",
+      "3 mm"
+     ],
+     "at": [
+      "84 mm",
+      0,
+      "248 mm"
+     ]
+    },
+    {
+     "box": [
+      "12 mm",
+      "12 mm",
+      "3 mm"
+     ],
+     "at": [
+      "-84 mm",
+      0,
+      "248 mm"
+     ]
+    },
+    {
+     "box": [
+      "12 mm",
+      "12 mm",
+      "3 mm"
+     ],
+     "at": [
+      0,
+      "84 mm",
+      "248 mm"
+     ]
+    },
+    {
+     "box": [
+      "12 mm",
+      "12 mm",
+      "3 mm"
+     ],
+     "at": [
+      0,
+      "-84 mm",
+      "248 mm"
+     ]
+    }
+   ],
+   "shade_frame": [
+    {
+     "box": [
+      "6 mm",
+      "84 mm",
+      "6 mm"
+     ],
+     "at": [
+      "80.0 mm",
+      0,
+      "243 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "0 deg"
+     ]
+    },
+    {
+     "box": [
+      "6 mm",
+      "84 mm",
+      "6 mm"
+     ],
+     "at": [
+      "40.0 mm",
+      "69.3 mm",
+      "243 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "60 deg"
+     ]
+    },
+    {
+     "box": [
+      "6 mm",
+      "84 mm",
+      "6 mm"
+     ],
+     "at": [
+      "-40.0 mm",
+      "69.3 mm",
+      "243 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "120 deg"
+     ]
+    },
+    {
+     "box": [
+      "6 mm",
+      "84 mm",
+      "6 mm"
+     ],
+     "at": [
+      "-80.0 mm",
+      0,
+      "243 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "180 deg"
+     ]
+    },
+    {
+     "box": [
+      "6 mm",
+      "84 mm",
+      "6 mm"
+     ],
+     "at": [
+      "-40.0 mm",
+      "-69.3 mm",
+      "243 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "240 deg"
+     ]
+    },
+    {
+     "box": [
+      "6 mm",
+      "84 mm",
+      "6 mm"
+     ],
+     "at": [
+      "40.0 mm",
+      "-69.3 mm",
+      "243 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "300 deg"
+     ]
+    }
+   ],
+   "filter_pocket": [],
+   "shade_bolts": []
+  },
+  "flexible": [
+   "hood_cover",
+   "visor",
+   "lift_strap"
+  ],
+  "at": [
+   "0 mm",
+   "0 mm",
+   "8 mm"
+  ],
+  "turn": [
+   0,
+   0,
+   "-45 deg"
+  ]
+ },
+ "props": {
+  "bed": {
+   "model": "bed",
+   "at": [
+    "-1620 mm",
+    "170 mm",
+    "-900 mm"
+   ]
+  },
+  "stand": {
+   "model": "nightstand",
+   "size": [
+    "480 mm",
+    "423 mm",
+    "900 mm"
+   ],
+   "at": [
+    0,
+    "170 mm",
+    "-900 mm"
+   ],
+   "fixed": true
+  },
+  "door": {
+   "model": "door",
+   "at": [
+    "1900 mm",
+    "170 mm",
+    "-900 mm"
+   ]
+  },
+  "outside": {
+   "at": [
+    "1900 mm",
+    "166 mm",
+    "140 mm"
+   ],
+   "fixed": true,
+   "opacity": 0,
+   "shapes": [
+    {
+     "ghost": true,
+     "box": [
+      "800 mm",
+      "4 mm",
+      "2040 mm"
+     ],
+     "finish": "glow",
+     "color": "#e8fff0"
+    }
+   ]
+  },
+  "exit": {
+   "at": [
+    "1080 mm",
+    "158 mm",
+    "800 mm"
+   ],
+   "turn": [
+    "90 deg",
+    0,
+    0
+   ],
+   "fixed": true,
+   "shapes": [
+    {
+     "box": [
+      "560 mm",
+      "190 mm",
+      "12 mm"
+     ],
+     "round": "6 mm",
+     "color": "#12924f",
+     "ink": "#ffffff",
+     "text": "緊急出口"
+    }
+   ]
+  },
+  "s1": {
+   "at": [
+    "790 mm",
+    "158 mm",
+    "545 mm"
+   ],
+   "turn": [
+    "90 deg",
+    0,
+    0
+   ],
+   "fixed": true,
+   "shapes": [
+    {
+     "box": [
+      "1080 mm",
+      "190 mm",
+      "12 mm"
+     ],
+     "round": "6 mm",
+     "color": "#f2c200",
+     "ink": "#1c1c1c",
+     "text": "概念示範"
+    }
+   ]
+  },
+  "s2": {
+   "at": [
+    "790 mm",
+    "158 mm",
+    "345 mm"
+   ],
+   "turn": [
+    "90 deg",
+    0,
+    0
+   ],
+   "fixed": true,
+   "shapes": [
+    {
+     "box": [
+      "1080 mm",
+      "190 mm",
+      "12 mm"
+     ],
+     "round": "6 mm",
+     "color": "#f2c200",
+     "ink": "#1c1c1c",
+     "text": "展示品"
+    }
+   ]
+  },
+  "s3": {
+   "at": [
+    "790 mm",
+    "158 mm",
+    "145 mm"
+   ],
+   "turn": [
+    "90 deg",
+    0,
+    0
+   ],
+   "fixed": true,
+   "shapes": [
+    {
+     "box": [
+      "1080 mm",
+      "190 mm",
+      "12 mm"
+     ],
+     "round": "6 mm",
+     "color": "#f2c200",
+     "ink": "#1c1c1c",
+     "text": "不可用於真實火災"
+    }
+   ]
+  },
+  "smoke": {
+   "at": [
+    0,
+    "-200 mm",
+    "1080 mm"
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "ghost": true,
+     "tube": [
+      [
+       "-2200 mm",
+       "100 mm",
+       0
+      ],
+      [
+       "-700 mm",
+       0,
+       "40 mm"
+      ],
+      [
+       "800 mm",
+       "100 mm",
+       0
+      ],
+      [
+       "2300 mm",
+       0,
+       "30 mm"
+      ]
+     ],
+     "d": [
+      "300 mm",
+      "420 mm",
+      "380 mm",
+      "260 mm"
+     ],
+     "flow": "200 mm/s",
+     "color": "#77736e"
+    }
+   ]
+  },
+  "wear_l": {
+   "at": [
+    "-200 mm",
+    "95 mm",
+    "31 mm"
+   ],
+   "opacity": 0,
+   "mass": "60 g",
+   "shapes": [
+    {
+     "box": [
+      "56 mm",
+      "56 mm",
+      "60 mm"
+     ],
+     "round": "14 mm",
+     "color": "#d7a55a"
+    },
+    {
+     "ghost": true,
+     "ball": [
+      "100 mm",
+      "75 mm",
+      "170 mm"
+     ],
+     "color": "#d7a55a"
+    }
+   ]
+  },
+  "wear_r": {
+   "at": [
+    "-30 mm",
+    "-222 mm",
+    "31 mm"
+   ],
+   "opacity": 0,
+   "mass": "60 g",
+   "shapes": [
+    {
+     "box": [
+      "56 mm",
+      "56 mm",
+      "60 mm"
+     ],
+     "round": "14 mm",
+     "color": "#d7a55a"
+    },
+    {
+     "ghost": true,
+     "ball": [
+      "100 mm",
+      "75 mm",
+      "170 mm"
+     ],
+     "color": "#d7a55a"
+    }
+   ]
+  },
+  "hold_r": {
+   "on": "torch",
+   "at": [
+    0,
+    0,
+    "42 mm"
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "ghost": true,
+     "ball": [
+      "98 mm",
+      "108 mm",
+      "96 mm"
+     ],
+     "color": "#d7a55a"
+    }
+   ]
+  },
+  "led": {
+   "on": "link_light",
+   "at": [
+    0,
+    0,
+    "1.2 mm"
+   ],
+   "shapes": [
+    {
+     "ghost": true,
+     "cylinder": [
+      "13.6 mm",
+      "2.2 mm"
+     ],
+     "color": "#38c46a"
+    }
+   ]
+  },
+  "snug": {
+   "on": "hood_cover",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "ghost": true,
+     "tube": [
+      [
+       0,
+       "2 mm",
+       "24 mm"
+      ],
+      [
+       0,
+       "6 mm",
+       "-16 mm"
+      ],
+      [
+       0,
+       "32 mm",
+       "-50 mm"
+      ]
+     ],
+     "d": [
+      "184 mm",
+      "158 mm",
+      "116 mm"
+     ],
+     "color": "#6d7f76",
+     "material": "cotton"
+    }
+   ]
+  },
+  "bulb": {
+   "on": "torch",
+   "at": [
+    0,
+    0,
+    "111 mm"
+   ],
+   "shapes": [
+    {
+     "ghost": true,
+     "cylinder": [
+      "37 mm",
+      "70 mm"
+     ],
+     "color": "#fff1c8"
+    }
+   ]
+  },
+  "striplight": {
+   "on": "lamp_strip",
+   "at": [
+    0,
+    0,
+    "10 mm"
+   ],
+   "shapes": [
+    {
+     "ghost": true,
+     "cylinder": [
+      "104.4 mm",
+      "17.4 mm"
+     ],
+     "color": "#fff3cf"
+    }
+   ]
+  },
+  "hold_top": {
+   "on": "torch",
+   "at": [
+    0,
+    0,
+    "165 mm"
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "ghost": true,
+     "ball": [
+      "98 mm",
+      "108 mm",
+      "105 mm"
+     ],
+     "color": "#d7a55a"
+    }
+   ]
+  },
+  "beam1": {
+   "on": "torch",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "ghost": true,
+     "tube": [
+      [
+       0,
+       0,
+       "182 mm"
+      ],
+      [
+       0,
+       0,
+       "392.0 mm"
+      ],
+      [
+       0,
+       0,
+       "602 mm"
+      ]
+     ],
+     "d": [
+      "34 mm",
+      "64.5 mm",
+      "95 mm"
+     ],
+     "finish": "glow",
+     "color": "#fff4cf"
+    }
+   ]
+  },
+  "beam2": {
+   "on": "torch",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "ghost": true,
+     "tube": [
+      [
+       0,
+       0,
+       "182 mm"
+      ],
+      [
+       0,
+       0,
+       "607.0 mm"
+      ],
+      [
+       0,
+       0,
+       "1032 mm"
+      ]
+     ],
+     "d": [
+      "34 mm",
+      "97.0 mm",
+      "160 mm"
+     ],
+     "finish": "glow",
+     "color": "#fff4cf"
+    }
+   ]
+  },
+  "beam3": {
+   "on": "torch",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "ghost": true,
+     "tube": [
+      [
+       0,
+       0,
+       "182 mm"
+      ],
+      [
+       0,
+       0,
+       "882.0 mm"
+      ],
+      [
+       0,
+       0,
+       "1582 mm"
+      ]
+     ],
+     "d": [
+      "34 mm",
+      "137.0 mm",
+      "240 mm"
+     ],
+     "finish": "glow",
+     "color": "#fff4cf"
+    }
+   ]
+  },
+  "lens": {
+   "on": "torch",
+   "at": [
+    0,
+    0,
+    "183 mm"
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "ghost": true,
+     "cylinder": [
+      "40 mm",
+      "6 mm"
+     ],
+     "finish": "glow",
+     "color": "#fffbe6"
+    }
+   ]
+  },
+  "spot": {
+   "at": [
+    "2140 mm",
+    "105 mm",
+    "62 mm"
+   ],
+   "turn": [
+    "90 deg",
+    0,
+    0
+   ],
+   "fixed": true,
+   "opacity": 0,
+   "shapes": [
+    {
+     "ghost": true,
+     "cylinder": [
+      "270 mm",
+      "2 mm"
+     ],
+     "finish": "glow",
+     "color": "#fff0b8"
+    }
+   ]
+  },
+  "gaze1": {
+   "at": [
+    "4000 mm",
+    "20 mm",
+    "560 mm"
+   ],
+   "fixed": true,
+   "opacity": 0,
+   "shapes": [
+    {
+     "ghost": true,
+     "ball": "20 mm",
+     "color": "#ffffff"
+    }
+   ]
+  },
+  "gaze2": {
+   "at": [
+    "640 mm",
+    "-3300 mm",
+    "560 mm"
+   ],
+   "fixed": true,
+   "opacity": 0,
+   "shapes": [
+    {
+     "ghost": true,
+     "ball": "20 mm",
+     "color": "#ffffff"
+    }
+   ]
+  },
+  "gaze3": {
+   "at": [
+    "5000 mm",
+    "-1000 mm",
+    "560 mm"
+   ],
+   "fixed": true,
+   "opacity": 0,
+   "shapes": [
+    {
+     "ghost": true,
+     "ball": "20 mm",
+     "color": "#ffffff"
+    }
+   ]
+  },
+  "gaze4": {
+   "at": [
+    "4376 mm",
+    "1914 mm",
+    "560 mm"
+   ],
+   "fixed": true,
+   "opacity": 0,
+   "shapes": [
+    {
+     "ghost": true,
+     "ball": "20 mm",
+     "color": "#ffffff"
+    }
+   ]
+  }
+ },
+ "grips": {
+  "lift_strap": {
+   "kind": "hook",
+   "at": [
+    0,
+    0,
+    "283 mm"
+   ],
+   "from": [
+    0,
+    -0.2,
+    1
+   ],
+   "thumb": [
+    1,
+    0,
+    0
+   ]
+  },
+  "drawer_pull": {
+   "kind": "hook",
+   "at": [
+    0,
+    "-136 mm",
+    "28 mm"
+   ],
+   "from": [
+    0,
+    -1,
+    0.5
+   ],
+   "thumb": [
+    1,
+    0,
+    0
+   ]
+  },
+  "drawer": {
+   "kind": "hook",
+   "at": [
+    0,
+    "-136 mm",
+    "28 mm"
+   ],
+   "from": [
+    0,
+    -1,
+    0.5
+   ],
+   "thumb": [
+    1,
+    0,
+    0
+   ]
+  },
+  "hood_cover": [
+   {
+    "kind": "palm",
+    "at": [
+     "124 mm",
+     0,
+     "60 mm"
+    ],
+    "from": [
+     1,
+     0,
+     0
+    ]
+   },
+   {
+    "kind": "palm",
+    "at": [
+     "-124 mm",
+     0,
+     "60 mm"
+    ],
+    "from": [
+     -1,
+     0,
+     0
+    ]
+   }
+  ],
+  "wear_l": {
+   "kind": "palm",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "from": [
+    0,
+    0,
+    1
+   ]
+  },
+  "wear_r": {
+   "kind": "palm",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "from": [
+    0,
+    0,
+    1
+   ]
+  },
+  "torch": {
+   "kind": "wrap",
+   "at": [
+    0,
+    0,
+    "42 mm"
+   ],
+   "from": [
+    0.6,
+    0,
+    -0.8
+   ],
+   "thumb": [
+    0,
+    0,
+    1
+   ]
+  },
+  "step_torch": {
+   "kind": "wrap",
+   "at": [
+    0,
+    0,
+    "165 mm"
+   ],
+   "from": [
+    -1,
+    0,
+    0
+   ],
+   "thumb": [
+    0,
+    0,
+    1
+   ]
+  }
+ },
+ "actors": {
+  "ann": {
+   "model": "man",
+   "at": [
+    "-1000 mm",
+    "-850 mm",
+    "-340 mm"
+   ],
+   "facing": "-90 deg",
+   "pose": "lie",
+   "size": 0.9
+  }
+ },
+ "sounds": {
+  "beep": [
+   {
+    "wave": "sine",
+    "t": [
+     0,
+     "0.25 s",
+     "0.5 s"
+    ],
+    "for": "0.14 s",
+    "frequency": "2.8 kHz",
+    "level": [
+     0.12,
+     0.1
+    ]
+   }
+  ]
+ },
+ "camera": {
+  "from": [
+   "-8 deg",
+   "7 deg"
+  ],
+  "at": [
+   "-450 mm",
+   "-200 mm",
+   "60 mm"
+  ],
+  "span": "3500 mm"
+ },
+ "scenes": [
+  {
+   "title": "臥床避難示範",
+   "duration": "30 s",
+   "expect": [
+    "design stays upright",
+    "travel of torch over 1 m"
+   ],
+   "inputs": [
+    "102 mm <= shade_frame.half <= 106 mm"
+   ],
+   "steps": [
+    {
+     "t": "0 s",
+     "for": "0.1 s",
+     "change": "led",
+     "glow": 1,
+     "color": "#ff3b20",
+     "button": "開始示範",
+     "restarts": true
+    },
+    {
+     "t": "0 s",
+     "for": "0.1 s",
+     "change": "striplight",
+     "glow": 1,
+     "color": "#ffe9b0"
+    },
+    {
+     "t": "0 s",
+     "for": "3 s",
+     "change": "smoke",
+     "opacity": 0.35
+    },
+    {
+     "t": "0.2 s",
+     "sound": "beep"
+    },
+    {
+     "t": "1.2 s",
+     "for": "1.6 s",
+     "actor": "ann",
+     "facing": 0,
+     "pose": "sit"
+    },
+    {
+     "t": "2.2 s",
+     "sound": "beep"
+    },
+    {
+     "t": "3.8 s",
+     "for": "2 s",
+     "actor": "ann",
+     "to": [
+      "-390 mm",
+      "-60 mm",
+      "-900 mm"
+     ],
+     "facing": 0,
+     "pose": "stand"
+    },
+    {
+     "t": "4.2 s",
+     "sound": "beep"
+    },
+    {
+     "t": "6.2 s",
+     "for": "0.8 s",
+     "carry": "hood_cover",
+     "to": [
+      0,
+      0,
+      "385 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "-45 deg"
+     ],
+     "by": "ann.hand_r",
+     "grip": "lift_strap",
+     "lift": 0
+    },
+    {
+     "t": "6.2 s",
+     "sound": "beep"
+    },
+    {
+     "t": "7.1 s",
+     "for": "1.0 s",
+     "carry": "hood_cover",
+     "to": [
+      "ann",
+      "290 mm",
+      0,
+      "1260 mm"
+     ],
+     "by": "ann.hand_r",
+     "grip": "lift_strap",
+     "lift": 0,
+     "hold": "0.1 s",
+     "turn": [
+      0,
+      0,
+      "90 deg"
+     ]
+    },
+    {
+     "t": "8.2 s",
+     "for": "0.4 s",
+     "actor": "ann",
+     "look": "gaze1"
+    },
+    {
+     "t": "8.3 s",
+     "for": "0.7 s",
+     "carry": "hood_cover",
+     "to": [
+      "ann",
+      "235 mm",
+      0,
+      "1550 mm"
+     ],
+     "by": "ann.hands",
+     "lift": 0,
+     "hold": "0.05 s",
+     "turn": [
+      0,
+      0,
+      "90 deg"
+     ]
+    },
+    {
+     "t": "9.05 s",
+     "for": "0.6 s",
+     "carry": "hood_cover",
+     "to": [
+      "ann",
+      "45 mm",
+      0,
+      "1580 mm"
+     ],
+     "by": "ann.hands",
+     "lift": 0,
+     "hold": "0.05 s",
+     "turn": [
+      0,
+      0,
+      "90 deg"
+     ]
+    },
+    {
+     "t": "9.6 s",
+     "for": "0.4 s",
+     "actor": "ann",
+     "look": "gaze1"
+    },
+    {
+     "t": "9.7 s",
+     "for": "0.8 s",
+     "carry": "hood_cover",
+     "to": [
+      "ann",
+      "45 mm",
+      0,
+      "1320 mm"
+     ],
+     "by": "ann.hands",
+     "lift": 0,
+     "hold": "0.35 s",
+     "turn": [
+      0,
+      0,
+      "90 deg"
+     ]
+    },
+    {
+     "t": "9.9 s",
+     "for": "0.6 s",
+     "change": "hood_cover",
+     "scale": [
+      0.97,
+      1.2,
+      1.06
+     ]
+    },
+    {
+     "t": "9.9 s",
+     "for": "0.6 s",
+     "change": "lift_strap",
+     "scale": [
+      0.97,
+      1.2,
+      1.06
+     ]
+    },
+    {
+     "t": "9.9 s",
+     "for": "0.6 s",
+     "change": "visor",
+     "scale": [
+      0.97,
+      1.2,
+      1.06
+     ]
+    },
+    {
+     "t": "9.9 s",
+     "for": "0.6 s",
+     "change": "filter_pocket",
+     "scale": [
+      0.97,
+      1.2,
+      1.06
+     ]
+    },
+    {
+     "t": "9.9 s",
+     "for": "0.6 s",
+     "change": "warn_front",
+     "scale": [
+      0.97,
+      1.2,
+      1.06
+     ]
+    },
+    {
+     "t": "9.9 s",
+     "for": "0.6 s",
+     "change": "warn_inside",
+     "scale": [
+      0.97,
+      1.2,
+      1.06
+     ]
+    },
+    {
+     "t": "9.9 s",
+     "for": "0.6 s",
+     "change": "step_hood",
+     "scale": [
+      0.97,
+      1.2,
+      1.06
+     ]
+    },
+    {
+     "t": "9.9 s",
+     "for": "0.6 s",
+     "change": "filter_pad",
+     "scale": [
+      0.97,
+      1.2,
+      1.06
+     ]
+    },
+    {
+     "t": "10.3 s",
+     "for": "0.5 s",
+     "change": "snug",
+     "opacity": 1
+    },
+    {
+     "t": "10.55 s",
+     "for": "0.2 s",
+     "carry": "hood_cover",
+     "to": [
+      "ann",
+      "45 mm",
+      0,
+      "1320 mm"
+     ],
+     "hand": false,
+     "lift": 0,
+     "hold": "999 s",
+     "turn": [
+      0,
+      0,
+      "90 deg"
+     ]
+    },
+    {
+     "t": "10.7 s",
+     "for": "0.4 s",
+     "actor": "ann",
+     "look": "gaze1"
+    },
+    {
+     "t": "12 s",
+     "for": "1.0 s",
+     "carry": "drawer",
+     "grip": "drawer_pull",
+     "to": [
+      "-78 mm",
+      "-78 mm",
+      "8 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "-45 deg"
+     ],
+     "by": "ann.hand_r",
+     "lift": 0
+    },
+    {
+     "t": "12 s",
+     "for": "0.4 s",
+     "actor": "ann",
+     "look": "gaze1"
+    },
+    {
+     "t": "13.4 s",
+     "for": "0.4 s",
+     "actor": "ann",
+     "look": "gaze1"
+    },
+    {
+     "t": "13.7 s",
+     "for": "0.3 s",
+     "change": "wear_l",
+     "opacity": 1
+    },
+    {
+     "t": "13.7 s",
+     "for": "0.3 s",
+     "change": "glove_right",
+     "opacity": 0
+    },
+    {
+     "t": "13.7 s",
+     "for": "0.9 s",
+     "carry": "wear_l",
+     "to": [
+      "ann",
+      "110 mm",
+      "170 mm",
+      "960 mm"
+     ],
+     "by": "ann.hand_l",
+     "lift": "60 mm",
+     "hold": "999 s"
+    },
+    {
+     "t": "14.7 s",
+     "for": "0.4 s",
+     "actor": "ann",
+     "look": "gaze1"
+    },
+    {
+     "t": "14.9 s",
+     "for": "0.3 s",
+     "change": "wear_r",
+     "opacity": 1
+    },
+    {
+     "t": "14.9 s",
+     "for": "0.3 s",
+     "change": "gloves",
+     "opacity": 0
+    },
+    {
+     "t": "14.9 s",
+     "for": "0.9 s",
+     "carry": "wear_r",
+     "to": [
+      "ann",
+      "330 mm",
+      "-190 mm",
+      "1060 mm"
+     ],
+     "by": "ann.hand_r",
+     "lift": "60 mm",
+     "hold": "0.7 s"
+    },
+    {
+     "t": "16.3 s",
+     "for": "0.4 s",
+     "actor": "ann",
+     "look": "gaze1"
+    },
+    {
+     "t": "16.6 s",
+     "for": "0.2 s",
+     "change": "wear_r",
+     "opacity": 0
+    },
+    {
+     "t": "16.6 s",
+     "for": "0.2 s",
+     "change": "hold_top",
+     "opacity": 1
+    },
+    {
+     "t": "16.6 s",
+     "for": "1.0 s",
+     "carry": "torch",
+     "to": [
+      "ann",
+      "340 mm",
+      "-60 mm",
+      "1300 mm"
+     ],
+     "by": "ann.hand_r",
+     "grip": "step_torch",
+     "hold": "0.1 s",
+     "lift": 0
+    },
+    {
+     "t": "17.0 s",
+     "for": "0.2 s",
+     "change": "bulb",
+     "glow": 1,
+     "color": "#fff1c8"
+    },
+    {
+     "t": "17.6 s",
+     "for": "0.4 s",
+     "actor": "ann",
+     "look": "gaze1"
+    },
+    {
+     "t": "17.65 s",
+     "for": "0.15 s",
+     "change": "hold_top",
+     "opacity": 0
+    },
+    {
+     "t": "17.65 s",
+     "for": "0.15 s",
+     "change": "hold_r",
+     "opacity": 1
+    },
+    {
+     "t": "17.7 s",
+     "for": "0.9 s",
+     "carry": "torch",
+     "to": [
+      "ann",
+      "270 mm",
+      "-190 mm",
+      "1040 mm"
+     ],
+     "by": "ann.hand_r",
+     "hold": "999 s",
+     "lift": 0,
+     "turn": [
+      0,
+      "95 deg",
+      0
+     ]
+    },
+    {
+     "t": "18.4 s",
+     "for": "0.3 s",
+     "change": "lens",
+     "opacity": 1
+    },
+    {
+     "t": "18.4 s",
+     "for": "0.3 s",
+     "change": "beam1",
+     "opacity": 0.2
+    },
+    {
+     "t": "18.4 s",
+     "for": "0.3 s",
+     "change": "beam2",
+     "opacity": 0.13
+    },
+    {
+     "t": "18.4 s",
+     "for": "0.3 s",
+     "change": "beam3",
+     "opacity": 0.09
+    },
+    {
+     "t": "18.6 s",
+     "for": "1.3 s",
+     "actor": "ann",
+     "facing": "-75 deg",
+     "look": "gaze2"
+    },
+    {
+     "t": "20 s",
+     "for": "2.4 s",
+     "actor": "ann",
+     "to": [
+      "-250 mm",
+      "-800 mm",
+      "-900 mm"
+     ],
+     "facing": "-60 deg",
+     "look": "gaze2"
+    },
+    {
+     "t": "21 s",
+     "for": "4.5 s",
+     "camera": {
+      "at": [
+       "780 mm",
+       "-300 mm",
+       "60 mm"
+      ],
+      "span": "3700 mm"
+     }
+    },
+    {
+     "t": "22.5 s",
+     "for": "3.4 s",
+     "actor": "ann",
+     "to": [
+      "700 mm",
+      "-950 mm",
+      "-900 mm"
+     ],
+     "look": "gaze3"
+    },
+    {
+     "t": "26 s",
+     "for": "1.6 s",
+     "actor": "ann",
+     "to": [
+      "1100 mm",
+      "-380 mm",
+      "-900 mm"
+     ],
+     "facing": "35 deg",
+     "look": "gaze4"
+    },
+    {
+     "t": "27.9 s",
+     "for": "0.4 s",
+     "change": "spot",
+     "opacity": 0.75
+    },
+    {
+     "t": "28.9 s",
+     "for": "0.9 s",
+     "change": "door",
+     "shift": [
+      "880 mm",
+      0,
+      0
+     ]
+    },
+    {
+     "t": "28.9 s",
+     "for": "0.9 s",
+     "change": "outside",
+     "opacity": 1,
+     "glow": 1
+    },
+    {
+     "t": "29.0 s",
+     "for": "0.3 s",
+     "change": "spot",
+     "opacity": 0
+    }
+   ]
+  }
+ ]
+}

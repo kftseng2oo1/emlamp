@@ -1,0 +1,18 @@
+partdown 3
+part "順序標示 ③" {
+  // why: 使用者同意加的取用順序標示；繞整圈，拿開面罩後從哪一邊都看得到
+  material "Vinyl" (density: 1500 kg/m3)
+  color "#f4f1ea"
+  bought
+  designation "一般不發光貼紙 120 x 27 mm，黑字「3 手電筒」三組"
+  sketch ring_plan on xy(148.5 mm) { outline = circle(r: 19.25 mm) - circle(r: 19 mm) }
+  band = extrude(ring_plan, 27 mm)
+  sketch words_plan on xz {
+    one = import("step_3.svg", at: [0, 162 mm])
+    words = one + move(one, by: [40.3 mm, 0]) + move(one, by: [-40.3 mm, 0])
+  }
+  words = extrude(words_plan, 0.1 mm, wrap: band.near([0, -19.25 mm, 149 mm]))
+  color words "#1c1c1c"
+  color words.top "#1c1c1c"
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

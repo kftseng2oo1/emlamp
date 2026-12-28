@@ -1,0 +1,45 @@
+partdown 3
+part "軟質防煙面罩（布）" {
+  // why: 使用者說明：拿來戴的是燈罩外面這一層面罩，不是燈罩本身。布是軟的，在燈上順著摺面，戴上後會垂軟
+  // rough: 畫成撐平的樣子；頭頂中心到下緣沿著布量約 35 cm
+  material "Flame-retardant coated fabric" (density: 900 kg/m3)
+  color "#f7f3ea"
+  made by cut then sew
+  use shade = part("shade_frame.part")
+  let h0 = shade.half
+  // 摺紙多面體的截面：z 高度、g 往外加的厚度。六個大面與六個斜面交錯
+  let waist = 84 mm
+  let half_side = formula(da, db, is: (db - da * cos(30 deg)) / sin(30 deg))
+  let section = formula(da, db, is: polygon([[da * cos(-90 deg) + half_side(da, db) * sin(-90 deg), da * sin(-90 deg) - half_side(da, db) * cos(-90 deg)], [da * cos(-90 deg) - half_side(da, db) * sin(-90 deg), da * sin(-90 deg) + half_side(da, db) * cos(-90 deg)], [da * cos(-30 deg) + half_side(da, db) * sin(-30 deg), da * sin(-30 deg) - half_side(da, db) * cos(-30 deg)], [da * cos(-30 deg) - half_side(da, db) * sin(-30 deg), da * sin(-30 deg) + half_side(da, db) * cos(-30 deg)], [da * cos(30 deg) + half_side(da, db) * sin(30 deg), da * sin(30 deg) - half_side(da, db) * cos(30 deg)], [da * cos(30 deg) - half_side(da, db) * sin(30 deg), da * sin(30 deg) + half_side(da, db) * cos(30 deg)], [da * cos(90 deg) + half_side(da, db) * sin(90 deg), da * sin(90 deg) - half_side(da, db) * cos(90 deg)], [da * cos(90 deg) - half_side(da, db) * sin(90 deg), da * sin(90 deg) + half_side(da, db) * cos(90 deg)], [da * cos(150 deg) + half_side(da, db) * sin(150 deg), da * sin(150 deg) - half_side(da, db) * cos(150 deg)], [da * cos(150 deg) - half_side(da, db) * sin(150 deg), da * sin(150 deg) + half_side(da, db) * cos(150 deg)], [da * cos(210 deg) + half_side(da, db) * sin(210 deg), da * sin(210 deg) - half_side(da, db) * cos(210 deg)], [da * cos(210 deg) - half_side(da, db) * sin(210 deg), da * sin(210 deg) + half_side(da, db) * cos(210 deg)]]))
+  let da_low = formula(z, g, is: h0 + g - (waist - z) * 0.25)
+  let db_low = formula(z, g, is: (h0 + g) / cos(30 deg) - 1 mm - (waist - z) * 0.407)
+  let da_up = formula(z, g, is: h0 + g - (z - waist) * 0.1136)
+  let db_up = formula(z, g, is: (h0 + g) / cos(30 deg) - 1 mm - (z - waist) * 0.2)
+  sketch skin_a on xy(-6 mm) { outline = section(da_low(-6 mm, 3.2 mm), db_low(-6 mm, 3.2 mm)) }
+  sketch skin_b on xy(waist) { outline = section(da_low(waist, 3.2 mm), db_low(waist, 3.2 mm)) }
+  sketch skin_c on xy(248 mm) { outline = section(da_up(248 mm, 3.2 mm), db_up(248 mm, 3.2 mm)) }
+  skin_low = loft([skin_a, skin_b])
+  skin_high = loft([skin_b, skin_c])
+  sketch inside_a on xy(-6 mm) { outline = section(da_low(-6 mm, 2 mm), db_low(-6 mm, 2 mm)) }
+  sketch inside_b on xy(waist) { outline = section(da_low(waist, 2 mm), db_low(waist, 2 mm)) }
+  sketch inside_c on xy(246.8 mm) { outline = section(da_up(246.8 mm, 2 mm), db_up(246.8 mm, 2 mm)) }
+  inside_low = cut(loft: [inside_a, inside_b])
+  inside_high = cut(loft: [inside_b, inside_c])
+  // 視窗與濾棉的開口
+  sketch window_plan on xz(200 mm) { window = polygon([[-71 mm, 122 mm], [-53 mm, 175 mm], [53 mm, 175 mm], [71 mm, 122 mm], [55 mm, 97 mm], [-55 mm, 97 mm]], corner: 5 mm) }
+  window = cut(window_plan, depth: 200 mm)
+  sketch port_plan on xz(200 mm) { port = polygon([[-46 mm, 68 mm], [46 mm, 68 mm], [33 mm, 36 mm], [-33 mm, 36 mm]], corner: 4 mm) }
+  port = cut(port_plan, depth: 200 mm)
+  // why: 後腦這些孔永遠敞開，頸帶貼合、濾棉塞住時也要能呼吸，不要縫起來或減少
+  frame rear = place(origin: [0, 200 mm, 0], z: [0, 1, 0], x: [-1, 0, 0])
+  sketch vent_plan on rear { holes = repeat(circle(d: 16 mm), at: spread(rect(122 mm, 106 mm, center: [0, 144 mm]), step: 19 mm, margin: 8 mm, stagger: true, center: [0, 144 mm])) }
+  air_holes = cut(vent_plan, depth: 200 mm)
+  // 伸縮頸帶（專利圖號 603）：又寬又軟，套過頭後自己縮回來貼住脖子
+  // why: 使用者選了自動貼合。沒有繩子、繩扣和拉片，就沒有會被勾住或鎖緊的東西，不要再加回去
+  // rough: 畫的是套在燈罩下緣、拉開到約 56 cm 的樣子；不拉時周長 36 cm、寬 30 mm
+  sketch band_a on xy(-6 mm) { outline = section(da_low(-6 mm, 5.6 mm), db_low(-6 mm, 5.6 mm)) - section(da_low(-6 mm, 2.4 mm), db_low(-6 mm, 2.4 mm)) }
+  sketch band_b on xy(24 mm) { outline = section(da_low(24 mm, 5.6 mm), db_low(24 mm, 5.6 mm)) - section(da_low(24 mm, 2.4 mm), db_low(24 mm, 2.4 mm)) }
+  neck_band = loft([band_a, band_b])
+  color neck_band "#6d7f76"
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

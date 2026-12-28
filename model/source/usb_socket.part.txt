@@ -1,0 +1,13 @@
+partdown 3
+part "USB-C 電源座" {
+  // rough: 市售面板座的代表外形
+  color "#b9bdc0"
+  mass 8 g
+  bought
+  designation "USB-C 母座 面板式 12 x 7 mm，5 V 取電"
+  sketch body_plan on xy { outline = rect(12 mm, 7 mm, corner: 1.8 mm) }
+  body = extrude(body_plan, 15 mm, down: true)
+  sketch slot_plan on body.top { outline = rect(9 mm, 3.2 mm, corner: 1.5 mm) }
+  socket = cut(slot_plan, depth: 7 mm)
+  frame face = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

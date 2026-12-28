@@ -1,0 +1,31 @@
+partdown 3
+part "燈柱" {
+  material "PETG"
+  color "#f1ece1"
+  made by print(walls: 4, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+  param socket = 33 mm in 32.6..34 mm "手電筒插孔內徑"
+  sketch tube_plan on xy { outline = circle(d: 40 mm) }
+  body = extrude(tube_plan, 112 mm)
+  // 上段插手電筒，下段走充電線
+  torch_socket = hole(body.top, at: [0, 0], d: socket, depth: 68 mm)
+  wire_room = hole(body.bottom, at: [0, 0], d: 30 mm, depth: 40 mm)
+  lead_hole = hole(body.bottom, at: [0, 0], d: 11.8 mm)
+  // 摸黑也容易把手電筒插回去
+  lead_in = chamfer(edges(body.top, torch_socket.wall), 2 mm)
+  // why: 到位開關的座。位置在插孔上緣，掉進孔裡的小東西壓不到
+  sketch boss_plan on yz(6.5 mm) { boss = polygon([[15 mm, 76 mm], [30 mm, 91 mm], [30 mm, 112 mm], [15 mm, 112 mm]]) }
+  switch_boss = extrude(boss_plan, 13 mm, down: true)
+  socket_again = hole(switch_boss.top, at: [0, 0], d: socket, depth: 68 mm)
+  sketch switch_room_plan on xy(112 mm) { room = rect(6.2 mm, 7 mm, center: [0, 22 mm]) + rect(4.8 mm, 8 mm, center: [0, 16 mm]) }
+  switch_room = cut(switch_room_plan, depth: 13.2 mm)
+  sketch switch_wire_plan on xy(112 mm) { outline = circle(d: 3.6 mm, center: [0, 22.5 mm]) }
+  switch_wire = cut(switch_wire_plan, depth: 32 mm)
+  // 燈條與到位開關的電線從後方鑽進燈柱，再往下走
+  sketch wire_door_plan on xz(-10 mm) { outline = rect(7 mm, 3.6 mm, center: [0, 38 mm]) }
+  wire_door = cut(wire_door_plan, depth: 15 mm)
+  frame switch_seat = place(origin: [0, 18.7 mm, 99 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.bottom, at: [0, 0])
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame torch_seat = place(origin: [0, 0, 44 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

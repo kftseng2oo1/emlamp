@@ -1,0 +1,15 @@
+partdown 3
+part "手電筒到位開關" {
+  // rough: 市售超小型微動開關（撥桿式）的代表外形，撥桿畫成被手電筒壓住的位置
+  // why: 裝在插孔上緣，只有整支手電筒插入才壓得到；掉到孔底的硬幣或迴紋針碰不到
+  color "#4a4a48"
+  mass 1 g
+  bought
+  designation "超小型微動開關 撥桿式 12.8 x 5.8 x 6.5 mm，常開接點"
+  sketch body_plan on xy { outline = rect(5.8 mm, 6.5 mm, center: [0, 3.25 mm]) }
+  body = extrude(body_plan, 12.8 mm)
+  sketch lever_plan on xy(1 mm) { outline = rect(4 mm, 2.2 mm, center: [0, -0.9 mm]) }
+  lever = extrude(lever_plan, 11 mm)
+  color lever "#c9ccd0"
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

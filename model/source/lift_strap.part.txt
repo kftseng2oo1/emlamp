@@ -1,0 +1,13 @@
+partdown 3
+part "橘色提帶" {
+  material "Nylon webbing" (density: 1100 kg/m3)
+  color "#ef6a1f"
+  made by cut then sew
+  // 抓這裡往上拉，整個面罩就離開燈罩；戴著時也能一把往上脫掉
+  sketch loop_plan on xz {
+    loop = rect(92 mm, 36 mm, center: [0, 266.1 mm], corner: [4 mm, 4 mm, 22 mm, 22 mm])
+    outline = loop - offset(loop, -1.9 mm)
+  }
+  strap = extrude(loop_plan, 25 mm, both: true)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

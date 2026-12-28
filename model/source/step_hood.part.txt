@@ -1,0 +1,14 @@
+partdown 3
+part "順序標示 ①" {
+  // why: 使用者同意加的取用順序：先戴面罩、再戴手套、最後拿手電筒。不發光，發光的是警語
+  material "Vinyl" (density: 1500 kg/m3)
+  color "#f4f1ea"
+  bought
+  designation "一般不發光貼標 直徑 40 mm，黑字「1 面罩示範」"
+  sketch disc_plan on xy(248 mm) { outline = circle(d: 40 mm, center: [0, -52 mm]) }
+  disc = extrude(disc_plan, 0.25 mm)
+  sketch words_plan on xy(248.25 mm) { words = import("step_1.svg", at: [0, -52 mm]) }
+  words = extrude(words_plan, 0.1 mm)
+  color words "#1c1c1c"
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

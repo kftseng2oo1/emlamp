@@ -1,0 +1,11 @@
+partdown 3
+part "圓形磁鐵" {
+  material "Neodymium" (density: 7500 kg/m3)
+  color "#c3c7cb"
+  bought
+  designation "釹磁鐵 直徑 6 x 3 mm"
+  // why: 封在燈座隔板裡，脫不下來；吸力要小，長輩單手也拉得開
+  sketch disc_plan on xy { outline = circle(d: 6 mm) }
+  disc = extrude(disc_plan, 3 mm)
+  frame back = place(origin: [0, 0, 0], z: [0, 0, 1])
+}
