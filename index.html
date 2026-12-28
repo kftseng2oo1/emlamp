@@ -35,11 +35,23 @@ input[type=range]{width:100%;height:44px;accent-color:var(--deep);margin:0}#d-ti
 select{width:100%;min-height:56px;border-radius:12px;border:2px solid var(--line);background:#fff;padding:8px 12px;margin:12px 0}
 details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}summary{min-height:60px;display:flex;align-items:center;font-weight:700;font-size:21px;cursor:pointer}summary::after{content:"展開";margin-left:auto;font-weight:400;font-size:18px;color:#46584f}details[open] summary::after{content:"收起"}
 label{display:flex;gap:14px;padding:12px 0;border-top:1px solid #e1ddd0}label input{width:28px;height:28px;flex:none;margin:2px 0 0;accent-color:var(--deep)}label b{display:block;font-weight:600}.n{display:block;font-size:18px;color:#46584f;white-space:pre-line}
-nav{position:fixed;z-index:5;left:0;right:0;bottom:0;background:#fffdf7;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);display:grid;grid-template-columns:repeat(4,1fr)}
-nav a{display:flex;align-items:center;justify-content:center;min-height:68px;text-decoration:none;color:var(--ink);font-size:19px;font-weight:600;border-top:5px solid transparent}nav a[aria-current]{background:#dcebe3;border-top-color:var(--hot)}
-@media(min-width:900px){body:not([data-tab=home]){padding-left:55%}body:not([data-tab=home]) #stage{position:fixed;left:0;top:0;bottom:69px;width:55%;height:auto}}
+nav{position:fixed;z-index:5;left:0;right:0;bottom:0;background:#fffdf7;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);display:grid;grid-template-columns:repeat(5,1fr)}
+nav a{display:flex;align-items:center;justify-content:center;min-height:68px;text-decoration:none;color:var(--ink);font-size:18px;font-weight:600;border-top:5px solid transparent}nav a[aria-current]{background:#dcebe3;border-top-color:var(--hot)}
+.gbtn{width:100%;text-align:left}.gbtn .stars{color:#8a3208;font-weight:600}
+.gh{display:flex;align-items:center;justify-content:space-between;padding-top:calc(12px + env(safe-area-inset-top))}.back{min-height:48px;padding:6px 16px;border-radius:24px;border:1px solid var(--line);background:#fff;font-size:18px}.at{font-weight:700}
+#p-game h2{outline:0;margin:14px 0 10px}#p-game>h2:first-child{padding-top:calc(16px + env(safe-area-inset-top))}
+.pic svg{display:block;width:100%;height:auto;border-radius:14px}.pic text{font-family:inherit}
+.say2,.qz{font-size:22px;font-weight:600;margin:14px 0}.qz{font-size:25px;line-height:1.5;background:#fff;border:2px solid var(--line);border-radius:14px;padding:26px 18px;min-height:150px}
+.ans{display:grid;gap:10px}.an{text-align:left;padding:12px 16px;min-height:64px}.good:disabled{opacity:1;background:#cfe8d8;border-color:#1c6b45}.bad:disabled{opacity:1;background:#fbe3da;border-color:var(--hot)}
+.ord{display:flex;gap:14px;align-items:center}.num{flex:none;width:38px;height:38px;border-radius:50%;border:2px solid var(--deep);display:flex;align-items:center;justify-content:center;background:#fff}
+.tf .k{min-height:84px;font-size:28px}.wide{width:100%}
+.reply{margin:14px 0;scroll-margin:20px 0 calc(92px + env(safe-area-inset-bottom))}.reply b,.reply span{display:block}.reply b{font-size:22px}.reply.yes,.reply.no{padding:14px 16px;border-radius:14px;background:#e1f0e6;border-left:8px solid #1c6b45}.reply.no{background:#fdeee6;border-left-color:var(--hot)}.reply .k{margin:14px 0 0}
+.big{font-size:54px;line-height:1.2;text-align:center;color:#a8480f;margin:14px 0 0}.src{display:block;padding:10px 0;color:#0d5a44}
+.hz{cursor:pointer}.hz:focus{outline:0}.hz:focus-visible .ok{stroke:#f26a21;stroke-width:4}.ok{fill:none;stroke:transparent;stroke-width:4}.ck{display:none}.ck circle{fill:#1c6b45}.ck path{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.got .ok{stroke:#1c6b45}.got .ck{display:block}.hint .ok{stroke:#c9480c;stroke-width:5}
+@media(prefers-reduced-motion:no-preference){.st,.bl{animation:p 1.6s ease-in-out infinite alternate}@keyframes p{from{opacity:.35}to{opacity:1}}}
+@media(min-width:900px){body:not(.flat){padding-left:55%}body:not(.flat) #stage{position:fixed;left:0;top:0;bottom:69px;width:55%;height:auto}}
 @media(max-width:350px){.row{grid-template-columns:1fr}nav a{font-size:17px}}
-</style></head><body data-tab="home">
+</style></head><body data-tab="home" class="flat">
 <header><div class="w"><img src="icons/icon-rounded.svg" alt=""><div><h1>避難檯燈</h1><p>展示機：試用、示範與製作</p></div></div></header>
 <div id="stage" hidden><canvas id="view" tabindex="0" role="img" aria-label="可以轉動的 3D 畫面，操作請用下方按鈕"></canvas><button id="b-view" type="button">回正視角</button><div id="tag">展示品概念示範，不可用於真實火災</div><div id="wait">載入 3D 模型中…</div></div>
 <main class="w">
@@ -49,6 +61,7 @@ nav a{display:flex;align-items:center;justify-content:center;min-height:68px;tex
 <a class="go" href="#try"><b>試用</b><span>開燈、發火警，依 ①②③ 取用</span></a>
 <a class="go" href="#demo"><b>示範</b><span>從床上起身到走向緊急出口</span></a>
 <a class="go" href="#make"><b>製作方式</b><span>採購、列印與 28 個組裝步驟</span></a>
+<a class="go" href="#game"><b>防火小遊戲</b><span>4 個遊戲，練習正確的逃生觀念</span></a>
 <h2>外觀</h2><img src="images/views.png" width="1280" height="960" alt="檯燈的斜面、底部、正面與上方四個角度">
 <h2>設計資料</h2>
 <a class="b" href="https://github.com/kftseng2oo1/emlamp/blob/main/docs/status.md">確認事項</a>
@@ -87,7 +100,8 @@ nav a{display:flex;align-items:center;justify-content:center;min-height:68px;tex
 <a class="b" href="model/print/5-stem_ring.3mf" download>第 5 盤：燈柱、燈條支架環（3MF）</a>
 <a class="b" href="model/print/base_plate.step" download>鋼製底板，5 mm（STEP）</a></details>
 </section>
+<section id="p-game" hidden></section>
 </main>
-<nav aria-label="主選單"><a id="t-home" href="#home">首頁</a><a id="t-try" href="#try">試用</a><a id="t-demo" href="#demo">示範</a><a id="t-make" href="#make">製作</a></nav>
+<nav aria-label="主選單"><a id="t-home" href="#home">首頁</a><a id="t-try" href="#try">試用</a><a id="t-demo" href="#demo">示範</a><a id="t-make" href="#make">製作</a><a id="t-game" href="#game">遊戲</a></nav>
 <script type="module" src="assets/app.js"></script>
 </body></html>

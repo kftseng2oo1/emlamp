@@ -5,8 +5,9 @@ import { tryScene } from './try.js';
 import { demoScene } from './demo.js';
 import { buildScene, checklist } from './build.js';
 import { unlock } from './sound.js';
+import { gamePage } from './game.js';
 import DATA from './build-data.json';
-const $ = id => document.getElementById(id), TABS = ['home', 'try', 'demo', 'make'];
+const $ = id => document.getElementById(id), TABS = ['home', 'try', 'demo', 'make', 'game'];
 let renderer, cam, ctl, tab = '', cur = null, dirty = true, last = 0, raf = 0, ready; const made = {}; const wake = () => { dirty = true; };
 checklist($('buy'), DATA.buy, 'emlamp-buy'); checklist($('tools'), DATA.tools.map(name => ({ name })), 'emlamp-tools');
 function setup() {
@@ -29,7 +30,7 @@ function fail(e) { if (e) console.error(e); $('wait').hidden = false; $('wait').
 async function open(name) {
   if (!TABS.includes(name)) name = 'home'; if (name === tab) return; tab = name; made.demo?.stop(); document.body.dataset.tab = name; scrollTo(0, 0);
   for (const t of TABS) { $('p-' + t).hidden = t !== name; const a = $('t-' + t); if (t === name) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }
-  $('stage').hidden = name === 'home'; cur = null; if (name === 'home') return;
+  const flat = name === 'home' || name === 'game'; $('stage').hidden = flat; document.body.classList.toggle('flat', flat); cur = null; if (name === 'game') { if (made.game) made.game.menu(); else made.game = gamePage($('p-game')); } if (flat) return;
   try {
     if (!ready) { ready = (async () => { setup(); await loadLamp(); })(); } await ready; if (tab !== name) return;
     made[name] ||= name === 'try' ? tryScene($, wake) : name === 'demo' ? demoScene($, wake) : buildScene($, wake, DATA);
