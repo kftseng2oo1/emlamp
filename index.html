@@ -14,10 +14,10 @@ h1{font-size:32px;line-height:1.2;margin:0}header p{margin:4px 0 0;color:#cfe0d8
 body:not([data-tab=home]) header{display:none}
 h2{font-size:26px;line-height:1.35;margin:34px 0 12px}h3{font-size:22px;margin:28px 0 8px}
 .warn{background:#fff;border:2px solid var(--hot);border-radius:12px;padding:12px 16px;margin:20px 0 0}
-#p-home img{display:block;width:100%;border-radius:12px;background:#fff}
 a.b,.go{display:flex;align-items:center;min-height:60px;padding:10px 18px;margin:0 0 12px;background:var(--deep);color:#fffaf0;border-radius:12px;text-decoration:none;font-weight:600}
 .go{flex-direction:column;align-items:flex-start;justify-content:center;min-height:84px;background:#fff;color:var(--ink);border:2px solid var(--deep)}.go span{font-weight:400;font-size:18px}.go b{font-size:23px}
 #stage{display:flex;flex-direction:column;position:sticky;top:0;z-index:2;height:46vh;height:46svh;min-height:260px;background:#aab5ad;padding-top:env(safe-area-inset-top)}
+#slot{min-height:440px}#stage.in{position:relative;height:440px;border-radius:14px;overflow:hidden;padding:0}#stage.in #b-view{top:10px}
 #view{display:block;width:100%;flex:1;min-height:0;touch-action:none;outline-offset:-4px}
 #wait{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;background:#dfe3da}
 #tag{background:#fff3c4;color:#3a2a00;font-size:16px;line-height:1.35;padding:5px 12px;text-align:center;font-weight:600}
@@ -62,7 +62,11 @@ nav a{display:flex;align-items:center;justify-content:center;min-height:68px;tex
 <a class="go" href="#demo"><b>示範</b><span>從床上起身到走向緊急出口</span></a>
 <a class="go" href="#make"><b>製作方式</b><span>採購、列印與 28 個組裝步驟</span></a>
 <a class="go" href="#game"><b>防火小遊戲</b><span>4 個遊戲，練習正確的逃生觀念</span></a>
-<h2>外觀</h2><img src="images/views.png" width="1280" height="960" alt="檯燈的斜面、底部、正面與上方四個角度">
+<h2>外觀</h2>
+<div id="slot"></div>
+<p class="hint" style="margin:10px 0">左右滑動可以轉動檯燈，兩指可放大。</p>
+<div class="row"><button class="k" id="l-front" type="button">正面</button><button class="k" id="l-back" type="button">背面</button><button class="k" id="l-top" type="button">上方</button><button class="k" id="l-bottom" type="button">底部</button></div>
+<button class="k" id="l-spin" type="button" style="width:100%;margin-top:10px">開始旋轉</button>
 <h2>設計資料</h2>
 <a class="b" href="https://github.com/kftseng2oo1/emlamp/blob/main/docs/status.md">確認事項</a>
 <a class="b" href="docs/circuit.pdf">電路設計與零件規格（PDF）</a>
@@ -103,5 +107,5 @@ nav a{display:flex;align-items:center;justify-content:center;min-height:68px;tex
 <section id="p-game" hidden></section>
 </main>
 <nav aria-label="主選單"><a id="t-home" href="#home">首頁</a><a id="t-try" href="#try">試用</a><a id="t-demo" href="#demo">示範</a><a id="t-make" href="#make">製作</a><a id="t-game" href="#game">遊戲</a></nav>
-<script type="module" src="assets/app.js"></script>
+<script type="module" src="assets/app.js?v=5"></script>
 </body></html>
